@@ -1,0 +1,1214 @@
+{
+ "doc": "Paper-2 gains check, part 2b: cost of the tall barrier for an Al/Ge-like RFET, using the two-band\nmodel in rfet_twoband.py.\n (i)  n/p asymmetry at measured-like geometry (lambda ~ 14 nm) vs published Al/Ge data\n      (Behrle et al., Nanoscale Adv. 2025: I_p/I_n = 23.7 uA / 1.8 nA = 1.3e4 at V_D = 0.5 V).\n      By electron-hole symmetry of the model (equal masses), the p-mode of a contact with\n      electron barrier phi_n equals the n-mode of a contact with barrier Eg - phi_n.\n (ii) fine V_DD scan (V_P = V_DD, alpha = 1, m* = 0.1) for lambda = 2, 3 nm and lambda = 5 nm\n      with V_P = 2 V: V_DD needed for a given I_on at I_off <= 100 nA/um and I_on/I_off >= 1e4,\n      tall vs low picture; then per-device delay CV/I and switching energy CV^2 relative to a\n      CMOS reference (0.7 V, 1.0 mA/um, I_off 10-100 nA/um), same C per um for both.",
+ "asymmetry": [
+  {
+   "lam_nm": 3.0,
+   "band_bending_eV": 0.6,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.0005702352064442501,
+   "I_nmode_phi0.27": 9.959813298313795e-05,
+   "I_nmode_phi0.39": 4.2767091140558214e-05,
+   "I_nmode_phi0.6": 6.62462007710276e-06,
+   "p_over_n_TALL(0.06 vs 0.60)": 86.07817502096502,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.429396514368384
+  },
+  {
+   "lam_nm": 3.0,
+   "band_bending_eV": 1.0,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.001852600988587763,
+   "I_nmode_phi0.27": 0.0006471993702464392,
+   "I_nmode_phi0.39": 0.0003470160984635108,
+   "I_nmode_phi0.6": 0.00010374257558108476,
+   "p_over_n_TALL(0.06 vs 0.60)": 17.857672977665548,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.5361811435808023
+  },
+  {
+   "lam_nm": 3.0,
+   "band_bending_eV": 1.5,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.0034905747286025452,
+   "I_nmode_phi0.27": 0.0016638465418027384,
+   "I_nmode_phi0.39": 0.001054044712066466,
+   "I_nmode_phi0.6": 0.0004747760807076604,
+   "p_over_n_TALL(0.06 vs 0.60)": 7.352044196076169,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.6334987545933374
+  },
+  {
+   "lam_nm": 8.0,
+   "band_bending_eV": 0.6,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.00017887911201636234,
+   "I_nmode_phi0.27": 3.3553062574571924e-06,
+   "I_nmode_phi0.39": 4.231308386272623e-07,
+   "I_nmode_phi0.6": 1.3401097146374129e-08,
+   "p_over_n_TALL(0.06 vs 0.60)": 13348.094567373599,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.1261079633749828
+  },
+  {
+   "lam_nm": 8.0,
+   "band_bending_eV": 1.0,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.0005804349689284288,
+   "I_nmode_phi0.27": 5.176846543226115e-05,
+   "I_nmode_phi0.39": 1.3718143489403075e-05,
+   "I_nmode_phi0.6": 9.737179204691598e-07,
+   "p_over_n_TALL(0.06 vs 0.60)": 596.1017628686159,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.2649903445052513
+  },
+  {
+   "lam_nm": 8.0,
+   "band_bending_eV": 1.5,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.00122382658463751,
+   "I_nmode_phi0.27": 0.00023695776873510158,
+   "I_nmode_phi0.39": 9.002593398428693e-05,
+   "I_nmode_phi0.6": 1.3297721617457156e-05,
+   "p_over_n_TALL(0.06 vs 0.60)": 92.03280229831846,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.3799239605641636
+  },
+  {
+   "lam_nm": 14.0,
+   "band_bending_eV": 0.6,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 9.228019331960036e-05,
+   "I_nmode_phi0.27": 3.151841937121757e-07,
+   "I_nmode_phi0.39": 1.2616809268261146e-08,
+   "I_nmode_phi0.6": 8.273734786927657e-11,
+   "p_over_n_TALL(0.06 vs 0.60)": 1115339.030027906,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.040029955562374236
+  },
+  {
+   "lam_nm": 14.0,
+   "band_bending_eV": 1.0,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.00027785146346104154,
+   "I_nmode_phi0.27": 5.860774747515143e-06,
+   "I_nmode_phi0.39": 6.439019819750748e-07,
+   "I_nmode_phi0.6": 1.2410188453832974e-08,
+   "p_over_n_TALL(0.06 vs 0.60)": 22388.98019112878,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.10986635892261121
+  },
+  {
+   "lam_nm": 14.0,
+   "band_bending_eV": 1.5,
+   "VD": 0.5,
+   "I_nmode_phi0.06": 0.000593275509837643,
+   "I_nmode_phi0.27": 4.17760047556333e-05,
+   "I_nmode_phi0.39": 8.935896684160098e-06,
+   "I_nmode_phi0.6": 4.3506875388494314e-07,
+   "p_over_n_TALL(0.06 vs 0.60)": 1363.636217356438,
+   "p_over_n_LOWsum(0.39 vs 0.27)": 0.21390022182423116
+  }
+ ],
+ "vdd_scan": [
+  {
+   "lam_nm": 2.0,
+   "VP": 0.5,
+   "picture": "TALL",
+   "Vdd": 0.5,
+   "Ion_A_per_um": 1.134060715381465e-05,
+   "Ioff_A_per_um": 2.1527628830275553e-10,
+   "SS_min_mV_dec": 60.76396441254518
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.55,
+   "picture": "TALL",
+   "Vdd": 0.55,
+   "Ion_A_per_um": 2.8015296260206172e-05,
+   "Ioff_A_per_um": 1.226642665325953e-09,
+   "SS_min_mV_dec": 62.63396292546353
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.6,
+   "picture": "TALL",
+   "Vdd": 0.6,
+   "Ion_A_per_um": 5.781758720260398e-05,
+   "Ioff_A_per_um": 1.3411982175870226e-09,
+   "SS_min_mV_dec": 64.0682710192228
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.65,
+   "picture": "TALL",
+   "Vdd": 0.65,
+   "Ion_A_per_um": 0.00010277794653456843,
+   "Ioff_A_per_um": 7.896558155594916e-09,
+   "SS_min_mV_dec": 63.87083676845824
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.7,
+   "picture": "TALL",
+   "Vdd": 0.7,
+   "Ion_A_per_um": 0.00016297273814297976,
+   "Ioff_A_per_um": 8.255540228463447e-09,
+   "SS_min_mV_dec": 62.20439218893846
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.75,
+   "picture": "TALL",
+   "Vdd": 0.75,
+   "Ion_A_per_um": 0.0002383434198705611,
+   "Ioff_A_per_um": 9.001249393473516e-09,
+   "SS_min_mV_dec": 63.59620881476314
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.8,
+   "picture": "TALL",
+   "Vdd": 0.8,
+   "Ion_A_per_um": 0.00032926920376882856,
+   "Ioff_A_per_um": 9.566397469402259e-09,
+   "SS_min_mV_dec": 63.014208412093055
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.85,
+   "picture": "TALL",
+   "Vdd": 0.85,
+   "Ion_A_per_um": 0.0004360234902147247,
+   "Ioff_A_per_um": 1.0408094810188306e-08,
+   "SS_min_mV_dec": 61.575537652580394
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.9,
+   "picture": "TALL",
+   "Vdd": 0.9,
+   "Ion_A_per_um": 0.0005586932298921359,
+   "Ioff_A_per_um": 1.0390181861223883e-08,
+   "SS_min_mV_dec": 62.74752984546486
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.95,
+   "picture": "TALL",
+   "Vdd": 0.95,
+   "Ion_A_per_um": 0.0006970597722564685,
+   "Ioff_A_per_um": 6.479022502020145e-08,
+   "SS_min_mV_dec": 64.03469405484911
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.0,
+   "picture": "TALL",
+   "Vdd": 1.0,
+   "Ion_A_per_um": 0.0008511118473857183,
+   "Ioff_A_per_um": 7.04373664004689e-08,
+   "SS_min_mV_dec": 61.85053747745801
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.05,
+   "picture": "TALL",
+   "Vdd": 1.05,
+   "Ion_A_per_um": 0.0010209045257989645,
+   "Ioff_A_per_um": 7.057558666558671e-08,
+   "SS_min_mV_dec": 64.78974245859307
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.1,
+   "picture": "TALL",
+   "Vdd": 1.1,
+   "Ion_A_per_um": 0.0012066054725371987,
+   "Ioff_A_per_um": 7.367700605868e-08,
+   "SS_min_mV_dec": 64.20942550682024
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.15,
+   "picture": "TALL",
+   "Vdd": 1.15,
+   "Ion_A_per_um": 0.0014080843853574276,
+   "Ioff_A_per_um": 7.74807694274124e-08,
+   "SS_min_mV_dec": 63.00090203329035
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.2,
+   "picture": "TALL",
+   "Vdd": 1.2,
+   "Ion_A_per_um": 0.0016252211585863305,
+   "Ioff_A_per_um": 9.083059768632054e-08,
+   "SS_min_mV_dec": 65.05644574804639
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.25,
+   "picture": "TALL",
+   "Vdd": 1.25,
+   "Ion_A_per_um": null,
+   "Ioff_A_per_um": null,
+   "SS_min_mV_dec": 64.6133819330076
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.3,
+   "picture": "TALL",
+   "Vdd": 1.3,
+   "Ion_A_per_um": null,
+   "Ioff_A_per_um": null,
+   "SS_min_mV_dec": 63.15049286204201
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.5,
+   "picture": "LOW",
+   "Vdd": 0.5,
+   "Ion_A_per_um": 0.00010798294508821836,
+   "Ioff_A_per_um": 3.020148223857514e-09,
+   "SS_min_mV_dec": 58.955695876218805
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.55,
+   "picture": "LOW",
+   "Vdd": 0.55,
+   "Ion_A_per_um": 0.00017511974974029622,
+   "Ioff_A_per_um": 2.964105932178959e-09,
+   "SS_min_mV_dec": 58.97857667189104
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.6,
+   "picture": "LOW",
+   "Vdd": 0.6,
+   "Ion_A_per_um": 0.0002594625790589464,
+   "Ioff_A_per_um": 1.9001861123530814e-08,
+   "SS_min_mV_dec": 58.97878518707276
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.65,
+   "picture": "LOW",
+   "Vdd": 0.65,
+   "Ion_A_per_um": 0.00036026842408594075,
+   "Ioff_A_per_um": 1.9374181505116607e-08,
+   "SS_min_mV_dec": 58.99924215741112
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.7,
+   "picture": "LOW",
+   "Vdd": 0.7,
+   "Ion_A_per_um": 0.0004768470999388897,
+   "Ioff_A_per_um": 1.9043824413799188e-08,
+   "SS_min_mV_dec": 58.99785199612746
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.75,
+   "picture": "LOW",
+   "Vdd": 0.75,
+   "Ion_A_per_um": 0.0006084566735089176,
+   "Ioff_A_per_um": 1.9400076831267036e-08,
+   "SS_min_mV_dec": 60.15245725022533
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.8,
+   "picture": "LOW",
+   "Vdd": 0.8,
+   "Ion_A_per_um": 0.0007546213311224309,
+   "Ioff_A_per_um": 1.908055644974208e-08,
+   "SS_min_mV_dec": 60.04205945291461
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.85,
+   "picture": "LOW",
+   "Vdd": 0.85,
+   "Ion_A_per_um": 0.0009148579343705592,
+   "Ioff_A_per_um": 1.9424947826956092e-08,
+   "SS_min_mV_dec": 60.50207696552053
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.9,
+   "picture": "LOW",
+   "Vdd": 0.9,
+   "Ion_A_per_um": 0.0010888488703562902,
+   "Ioff_A_per_um": 1.9131235436317954e-08,
+   "SS_min_mV_dec": 61.42883800832659
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 0.95,
+   "picture": "LOW",
+   "Vdd": 0.95,
+   "Ion_A_per_um": 0.0012763897302631739,
+   "Ioff_A_per_um": 1.9571309647677863e-08,
+   "SS_min_mV_dec": 60.52473853219093
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.0,
+   "picture": "LOW",
+   "Vdd": 1.0,
+   "Ion_A_per_um": 0.0014772770158478182,
+   "Ioff_A_per_um": 1.9845159555278104e-08,
+   "SS_min_mV_dec": 61.64096555021497
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.05,
+   "picture": "LOW",
+   "Vdd": 1.05,
+   "Ion_A_per_um": 0.001691094435953,
+   "Ioff_A_per_um": 2.223303779065855e-08,
+   "SS_min_mV_dec": 60.71633575291691
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.1,
+   "picture": "LOW",
+   "Vdd": 1.1,
+   "Ion_A_per_um": 0.0019175964634691293,
+   "Ioff_A_per_um": 2.783726908861479e-08,
+   "SS_min_mV_dec": 60.584455862861304
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.15,
+   "picture": "LOW",
+   "Vdd": 1.15,
+   "Ion_A_per_um": 0.0021563187189598204,
+   "Ioff_A_per_um": 4.217894066403945e-08,
+   "SS_min_mV_dec": 61.5607342112962
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.2,
+   "picture": "LOW",
+   "Vdd": 1.2,
+   "Ion_A_per_um": 0.002407210428128738,
+   "Ioff_A_per_um": 7.129258535735876e-08,
+   "SS_min_mV_dec": 60.74731687358622
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.25,
+   "picture": "LOW",
+   "Vdd": 1.25,
+   "Ion_A_per_um": null,
+   "Ioff_A_per_um": null,
+   "SS_min_mV_dec": 62.282448650888426
+  },
+  {
+   "lam_nm": 2.0,
+   "VP": 1.3,
+   "picture": "LOW",
+   "Vdd": 1.3,
+   "Ion_A_per_um": null,
+   "Ioff_A_per_um": null,
+   "SS_min_mV_dec": 62.33366492837762
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.5,
+   "picture": "TALL",
+   "Vdd": 0.5,
+   "Ion_A_per_um": 1.8280501642449992e-06,
+   "Ioff_A_per_um": 1.5968160403334818e-10,
+   "SS_min_mV_dec": 67.32293318404743
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.55,
+   "picture": "TALL",
+   "Vdd": 0.55,
+   "Ion_A_per_um": 5.34777258013446e-06,
+   "Ioff_A_per_um": 1.7444849308748273e-10,
+   "SS_min_mV_dec": 68.1564715153631
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.6,
+   "picture": "TALL",
+   "Vdd": 0.6,
+   "Ion_A_per_um": 1.2688555730069301e-05,
+   "Ioff_A_per_um": 9.3294209148858e-10,
+   "SS_min_mV_dec": 67.16321176769799
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.65,
+   "picture": "TALL",
+   "Vdd": 0.65,
+   "Ion_A_per_um": 2.503491111953367e-05,
+   "Ioff_A_per_um": 1.0322453145328094e-09,
+   "SS_min_mV_dec": 65.34405045727206
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.7,
+   "picture": "TALL",
+   "Vdd": 0.7,
+   "Ion_A_per_um": 4.297612806330545e-05,
+   "Ioff_A_per_um": 1.1226027049393126e-09,
+   "SS_min_mV_dec": 65.62340404951442
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.75,
+   "picture": "TALL",
+   "Vdd": 0.75,
+   "Ion_A_per_um": 6.708625135961333e-05,
+   "Ioff_A_per_um": 6.153572953134717e-09,
+   "SS_min_mV_dec": 65.4324042816813
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.8,
+   "picture": "TALL",
+   "Vdd": 0.8,
+   "Ion_A_per_um": 9.797326171302711e-05,
+   "Ioff_A_per_um": 6.793284542008703e-09,
+   "SS_min_mV_dec": 65.73987204234984
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.85,
+   "picture": "TALL",
+   "Vdd": 0.85,
+   "Ion_A_per_um": 0.00013628995573088595,
+   "Ioff_A_per_um": 7.358690521300765e-09,
+   "SS_min_mV_dec": 65.06603493947452
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.9,
+   "picture": "TALL",
+   "Vdd": 0.9,
+   "Ion_A_per_um": 0.0001825113998771195,
+   "Ioff_A_per_um": 7.714925461184294e-09,
+   "SS_min_mV_dec": 65.06053250353892
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.95,
+   "picture": "TALL",
+   "Vdd": 0.95,
+   "Ion_A_per_um": 0.0002371724223660858,
+   "Ioff_A_per_um": 7.924371456147608e-09,
+   "SS_min_mV_dec": 65.95568103617052
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.0,
+   "picture": "TALL",
+   "Vdd": 1.0,
+   "Ion_A_per_um": 0.0003006846480406213,
+   "Ioff_A_per_um": 8.313673299315979e-09,
+   "SS_min_mV_dec": 64.88407133896166
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.05,
+   "picture": "TALL",
+   "Vdd": 1.05,
+   "Ion_A_per_um": 0.0003733159700467452,
+   "Ioff_A_per_um": 8.598077995340424e-09,
+   "SS_min_mV_dec": 64.4150696075531
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.1,
+   "picture": "TALL",
+   "Vdd": 1.1,
+   "Ion_A_per_um": 0.0004553906413255337,
+   "Ioff_A_per_um": 9.110436800286064e-09,
+   "SS_min_mV_dec": 65.1065998320281
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.15,
+   "picture": "TALL",
+   "Vdd": 1.15,
+   "Ion_A_per_um": 0.0005471704335227954,
+   "Ioff_A_per_um": 9.54410836261666e-09,
+   "SS_min_mV_dec": 64.03266403971332
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.2,
+   "picture": "TALL",
+   "Vdd": 1.2,
+   "Ion_A_per_um": 0.0006488379308780467,
+   "Ioff_A_per_um": 5.6329947506174556e-08,
+   "SS_min_mV_dec": 63.35043997104601
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.25,
+   "picture": "TALL",
+   "Vdd": 1.25,
+   "Ion_A_per_um": 0.0007605058907331409,
+   "Ioff_A_per_um": 5.939620212958717e-08,
+   "SS_min_mV_dec": 64.6593380642594
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.3,
+   "picture": "TALL",
+   "Vdd": 1.3,
+   "Ion_A_per_um": 0.0008824261921195783,
+   "Ioff_A_per_um": 6.197170619500072e-08,
+   "SS_min_mV_dec": 63.626314367232766
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.5,
+   "picture": "LOW",
+   "Vdd": 0.5,
+   "Ion_A_per_um": 3.7429584464609363e-05,
+   "Ioff_A_per_um": 3.1371247419590305e-09,
+   "SS_min_mV_dec": 59.43014032052229
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.55,
+   "picture": "LOW",
+   "Vdd": 0.55,
+   "Ion_A_per_um": 6.405893729151533e-05,
+   "Ioff_A_per_um": 3.1675686340307344e-09,
+   "SS_min_mV_dec": 59.419994223756525
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.6,
+   "picture": "LOW",
+   "Vdd": 0.6,
+   "Ion_A_per_um": 9.964315105590781e-05,
+   "Ioff_A_per_um": 3.16188388777978e-09,
+   "SS_min_mV_dec": 59.401933644748205
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.65,
+   "picture": "LOW",
+   "Vdd": 0.65,
+   "Ion_A_per_um": 0.00014435880351805808,
+   "Ioff_A_per_um": 3.1973397896163807e-09,
+   "SS_min_mV_dec": 59.39971553865413
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.7,
+   "picture": "LOW",
+   "Vdd": 0.7,
+   "Ion_A_per_um": 0.00019817311813165743,
+   "Ioff_A_per_um": 3.1872446044383448e-09,
+   "SS_min_mV_dec": 59.39944612661839
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.75,
+   "picture": "LOW",
+   "Vdd": 0.75,
+   "Ion_A_per_um": 0.0002609886966435347,
+   "Ioff_A_per_um": 2.0361276553153008e-08,
+   "SS_min_mV_dec": 59.40056711154459
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.8,
+   "picture": "LOW",
+   "Vdd": 0.8,
+   "Ion_A_per_um": 0.00033263539175356905,
+   "Ioff_A_per_um": 2.0597106312935895e-08,
+   "SS_min_mV_dec": 59.40454915775518
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.85,
+   "picture": "LOW",
+   "Vdd": 0.85,
+   "Ion_A_per_um": 0.0004130217466394009,
+   "Ioff_A_per_um": 2.0517532773138245e-08,
+   "SS_min_mV_dec": 59.38060254604218
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.9,
+   "picture": "LOW",
+   "Vdd": 0.9,
+   "Ion_A_per_um": 0.0005019711534971417,
+   "Ioff_A_per_um": 2.077513208141462e-08,
+   "SS_min_mV_dec": 60.01258861588673
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 0.95,
+   "picture": "LOW",
+   "Vdd": 0.95,
+   "Ion_A_per_um": 0.0005994071026717582,
+   "Ioff_A_per_um": 2.0679145173770443e-08,
+   "SS_min_mV_dec": 59.64616283936461
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.0,
+   "picture": "LOW",
+   "Vdd": 1.0,
+   "Ion_A_per_um": 0.0007053901427049611,
+   "Ioff_A_per_um": 2.0959815400826977e-08,
+   "SS_min_mV_dec": 61.446818082151474
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.05,
+   "picture": "LOW",
+   "Vdd": 1.05,
+   "Ion_A_per_um": 0.0008197787798175246,
+   "Ioff_A_per_um": 2.085033138660994e-08,
+   "SS_min_mV_dec": 61.70438665213272
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.1,
+   "picture": "LOW",
+   "Vdd": 1.1,
+   "Ion_A_per_um": 0.0009425398054134354,
+   "Ioff_A_per_um": 2.1168796684613142e-08,
+   "SS_min_mV_dec": 62.158370639354644
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.15,
+   "picture": "LOW",
+   "Vdd": 1.15,
+   "Ion_A_per_um": 0.0010738728328104805,
+   "Ioff_A_per_um": 2.1104288964727915e-08,
+   "SS_min_mV_dec": 61.80043715228303
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.2,
+   "picture": "LOW",
+   "Vdd": 1.2,
+   "Ion_A_per_um": 0.0012137014459379035,
+   "Ioff_A_per_um": 2.159927866087159e-08,
+   "SS_min_mV_dec": 60.90060189828481
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.25,
+   "picture": "LOW",
+   "Vdd": 1.25,
+   "Ion_A_per_um": 0.0013621623959035412,
+   "Ioff_A_per_um": 2.198222762467795e-08,
+   "SS_min_mV_dec": 61.55883121315866
+  },
+  {
+   "lam_nm": 3.0,
+   "VP": 1.3,
+   "picture": "LOW",
+   "Vdd": 1.3,
+   "Ion_A_per_um": 0.001519436020612069,
+   "Ioff_A_per_um": 2.3400188425393275e-08,
+   "SS_min_mV_dec": 60.99856771632239
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.5,
+   "Ion_A_per_um": 0.00022460425654358528,
+   "Ioff_A_per_um": 6.444513211740501e-09,
+   "SS_min_mV_dec": 64.61193402040314
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.55,
+   "Ion_A_per_um": 0.00029109244395817205,
+   "Ioff_A_per_um": 6.429257254886125e-09,
+   "SS_min_mV_dec": 65.06907371160935
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.6,
+   "Ion_A_per_um": 0.0003805191634051049,
+   "Ioff_A_per_um": 3.483359571611581e-08,
+   "SS_min_mV_dec": 65.0595329711975
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.65,
+   "Ion_A_per_um": 0.00045167648575642004,
+   "Ioff_A_per_um": 3.491912358307647e-08,
+   "SS_min_mV_dec": 65.07312616121065
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.7,
+   "Ion_A_per_um": 0.0005229794805189095,
+   "Ioff_A_per_um": 3.4843869937880406e-08,
+   "SS_min_mV_dec": 65.06308833835877
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.75,
+   "Ion_A_per_um": 0.0005925237255546858,
+   "Ioff_A_per_um": 3.494042190681191e-08,
+   "SS_min_mV_dec": 65.08841953860775
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.8,
+   "Ion_A_per_um": 0.0006568925499803567,
+   "Ioff_A_per_um": 3.4876625979541244e-08,
+   "SS_min_mV_dec": 65.08861695184889
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.85,
+   "Ion_A_per_um": 0.0007178419486814162,
+   "Ioff_A_per_um": 3.4999846019269476e-08,
+   "SS_min_mV_dec": 65.1405478707503
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.9,
+   "Ion_A_per_um": 0.000773105533434307,
+   "Ioff_A_per_um": 3.4963770566702405e-08,
+   "SS_min_mV_dec": 65.16660502742097
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 0.95,
+   "Ion_A_per_um": 0.000824294690264441,
+   "Ioff_A_per_um": 3.5123762729306373e-08,
+   "SS_min_mV_dec": 65.25432271668231
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.0,
+   "Ion_A_per_um": 0.0008704638356790565,
+   "Ioff_A_per_um": 3.512232886885236e-08,
+   "SS_min_mV_dec": 65.31254338571932
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.05,
+   "Ion_A_per_um": 0.0009125169721835957,
+   "Ioff_A_per_um": 3.5322529526141e-08,
+   "SS_min_mV_dec": 65.43866146502636
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.1,
+   "Ion_A_per_um": 0.0009504157244000807,
+   "Ioff_A_per_um": 3.536978652365635e-08,
+   "SS_min_mV_dec": 65.54321030306595
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.15,
+   "Ion_A_per_um": 0.000984423096488232,
+   "Ioff_A_per_um": 3.5640428966586715e-08,
+   "SS_min_mV_dec": 65.73709543336327
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.2,
+   "Ion_A_per_um": 0.001014559151920129,
+   "Ioff_A_per_um": 3.578595428737891e-08,
+   "SS_min_mV_dec": 65.93569911667943
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.25,
+   "Ion_A_per_um": 0.0010415138648047172,
+   "Ioff_A_per_um": 3.619626823716543e-08,
+   "SS_min_mV_dec": 66.26274267180808
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "TALL",
+   "Vdd": 1.3,
+   "Ion_A_per_um": 0.001064888640543081,
+   "Ioff_A_per_um": 3.652260478307482e-08,
+   "SS_min_mV_dec": 66.62491588927448
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.5,
+   "Ion_A_per_um": 0.0010515753739716012,
+   "Ioff_A_per_um": 8.41672558165296e-08,
+   "SS_min_mV_dec": 61.46622610728358
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.55,
+   "Ion_A_per_um": 0.0011777005402888324,
+   "Ioff_A_per_um": 8.440815759779051e-08,
+   "SS_min_mV_dec": 62.47998997109419
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.6,
+   "Ion_A_per_um": 0.0012857916078412737,
+   "Ioff_A_per_um": 8.418141715234608e-08,
+   "SS_min_mV_dec": 62.44942164902409
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.65,
+   "Ion_A_per_um": 0.0013746261427632913,
+   "Ioff_A_per_um": 8.442607658915798e-08,
+   "SS_min_mV_dec": 62.48066796200405
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.7,
+   "Ion_A_per_um": 0.0014500920744631534,
+   "Ioff_A_per_um": 8.421329593426354e-08,
+   "SS_min_mV_dec": 62.45487710777627
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.75,
+   "Ion_A_per_um": 0.0015128092738921476,
+   "Ioff_A_per_um": 8.449330956305295e-08,
+   "SS_min_mV_dec": 62.499840024670085
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.8,
+   "Ion_A_per_um": 0.0015687921992959398,
+   "Ioff_A_per_um": 8.435724833324753e-08,
+   "SS_min_mV_dec": 62.50250262111122
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.85,
+   "Ion_A_per_um": 0.0016171518539669257,
+   "Ioff_A_per_um": 8.477452352390405e-08,
+   "SS_min_mV_dec": 62.59858795939972
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.9,
+   "Ion_A_per_um": 0.0016586858915571326,
+   "Ioff_A_per_um": 8.484191295005244e-08,
+   "SS_min_mV_dec": 62.676583343447064
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 0.95,
+   "Ion_A_per_um": 0.0016964987921949525,
+   "Ioff_A_per_um": 8.552167952391685e-08,
+   "SS_min_mV_dec": 62.86920829848286
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.0,
+   "Ion_A_per_um": 0.0017284860511970512,
+   "Ioff_A_per_um": 8.587681233218907e-08,
+   "SS_min_mV_dec": 63.05080530587793
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.05,
+   "Ion_A_per_um": 0.001756538298118434,
+   "Ioff_A_per_um": 8.683016173476607e-08,
+   "SS_min_mV_dec": 63.34003892788377
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.1,
+   "Ion_A_per_um": 0.0017809104955226784,
+   "Ioff_A_per_um": 8.741132981310352e-08,
+   "SS_min_mV_dec": 63.60084293977685
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.15,
+   "Ion_A_per_um": 0.0018015677123435641,
+   "Ioff_A_per_um": 8.849372486797876e-08,
+   "SS_min_mV_dec": 63.932139249244834
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.2,
+   "Ion_A_per_um": 0.0018190061900244313,
+   "Ioff_A_per_um": 8.907420541361705e-08,
+   "SS_min_mV_dec": 64.18829783871382
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.25,
+   "Ion_A_per_um": 0.001833206836925836,
+   "Ioff_A_per_um": 9.002713099752026e-08,
+   "SS_min_mV_dec": 64.46925747724474
+  },
+  {
+   "lam_nm": 5.0,
+   "VP": 2.0,
+   "picture": "LOW",
+   "Vdd": 1.3,
+   "Ion_A_per_um": 0.0018448883990147588,
+   "Ioff_A_per_um": 9.035998077464824e-08,
+   "SS_min_mV_dec": 64.63465395070125
+  }
+ ],
+ "cmos_ref": {
+  "Vdd": 0.7,
+  "Ion": 0.001,
+  "Ioff_HP": 1e-07,
+  "Ioff_LP": 1e-08,
+  "note": "generic FinFET/nanosheet-class reference, public ranges Ion 1-2 mA/um at 0.7 V, Ioff 1-100 nA/um"
+ },
+ "summary_needed_Vdd": [
+  {
+   "lam_nm": 2.0,
+   "Ion_target_A_per_um": 0.0001,
+   "TALL": {
+    "Vdd": 0.65,
+    "Ion": 0.00010277794653456843,
+    "Ioff": 7.896558155594916e-09,
+    "delay_vs_CMOS": 9.034734200095272,
+    "energy_vs_CMOS": 0.8622448979591839,
+    "ED_vs_CMOS": 7.790153468449497
+   },
+   "LOW": {
+    "Vdd": 0.5,
+    "Ion": 0.00010798294508821836,
+    "Ioff": 3.020148223857514e-09,
+    "delay_vs_CMOS": 6.614801195708891,
+    "energy_vs_CMOS": 0.5102040816326531,
+    "ED_vs_CMOS": 3.37489856923923
+   },
+   "TALL_over_LOW_ED": 2.308262991798759
+  },
+  {
+   "lam_nm": 2.0,
+   "Ion_target_A_per_um": 0.0003,
+   "TALL": {
+    "Vdd": 0.8,
+    "Ion": 0.00032926920376882856,
+    "Ioff": 9.566397469402259e-09,
+    "delay_vs_CMOS": 3.4708898669415613,
+    "energy_vs_CMOS": 1.3061224489795922,
+    "ED_vs_CMOS": 4.533407173148163
+   },
+   "LOW": {
+    "Vdd": 0.65,
+    "Ion": 0.00036026842408594075,
+    "Ioff": 1.9374181505116607e-08,
+    "delay_vs_CMOS": 2.577443279763872,
+    "energy_vs_CMOS": 0.8622448979591839,
+    "ED_vs_CMOS": 2.2223873177555844
+   },
+   "TALL_over_LOW_ED": 2.039881679007467
+  },
+  {
+   "lam_nm": 2.0,
+   "Ion_target_A_per_um": 0.001,
+   "TALL": {
+    "Vdd": 1.05,
+    "Ion": 0.0010209045257989645,
+    "Ioff": 7.057558666558671e-08,
+    "delay_vs_CMOS": 1.4692852877952456,
+    "energy_vs_CMOS": 2.250000000000001,
+    "ED_vs_CMOS": 3.3058918975393037
+   },
+   "LOW": {
+    "Vdd": 0.9,
+    "Ion": 0.0010888488703562902,
+    "Ioff": 1.9131235436317954e-08,
+    "delay_vs_CMOS": 1.1808014139681093,
+    "energy_vs_CMOS": 1.6530612244897962,
+    "ED_vs_CMOS": 1.9519370312534055
+   },
+   "TALL_over_LOW_ED": 1.6936467952639218
+  },
+  {
+   "lam_nm": 3.0,
+   "Ion_target_A_per_um": 0.0001,
+   "TALL": {
+    "Vdd": 0.85,
+    "Ion": 0.00013628995573088595,
+    "Ioff": 7.358690521300765e-09,
+    "delay_vs_CMOS": 8.909575968190984,
+    "energy_vs_CMOS": 1.4744897959183676,
+    "ED_vs_CMOS": 13.137078851057115
+   },
+   "LOW": {
+    "Vdd": 0.65,
+    "Ion": 0.00014435880351805808,
+    "Ioff": 3.1973397896163807e-09,
+    "delay_vs_CMOS": 6.432385181519409,
+    "energy_vs_CMOS": 0.8622448979591839,
+    "ED_vs_CMOS": 5.54629130447337
+   },
+   "TALL_over_LOW_ED": 2.368624028179224
+  },
+  {
+   "lam_nm": 3.0,
+   "Ion_target_A_per_um": 0.0003,
+   "TALL": {
+    "Vdd": 1.0,
+    "Ion": 0.0003006846480406213,
+    "Ioff": 8.313673299315979e-09,
+    "delay_vs_CMOS": 4.751062077430819,
+    "energy_vs_CMOS": 2.0408163265306123,
+    "ED_vs_CMOS": 9.696045055981264
+   },
+   "LOW": {
+    "Vdd": 0.8,
+    "Ion": 0.00033263539175356905,
+    "Ioff": 2.0597106312935895e-08,
+    "delay_vs_CMOS": 3.435765318994745,
+    "energy_vs_CMOS": 1.3061224489795922,
+    "ED_vs_CMOS": 4.4875302125645655
+   },
+   "TALL_over_LOW_ED": 2.1606640171097813
+  },
+  {
+   "lam_nm": 3.0,
+   "Ion_target_A_per_um": 0.001,
+   "TALL": null,
+   "LOW": {
+    "Vdd": 1.15,
+    "Ion": 0.0010738728328104805,
+    "Ioff": 2.1104288964727915e-08,
+    "delay_vs_CMOS": 1.5298432855942061,
+    "energy_vs_CMOS": 2.6989795918367343,
+    "ED_vs_CMOS": 4.129015806527219
+   }
+  },
+  {
+   "lam_nm": 5.0,
+   "Ion_target_A_per_um": 0.0001,
+   "TALL": {
+    "Vdd": 0.5,
+    "Ion": 0.00022460425654358528,
+    "Ioff": 6.444513211740501e-09,
+    "delay_vs_CMOS": 3.180196694745652,
+    "energy_vs_CMOS": 0.5102040816326531,
+    "ED_vs_CMOS": 1.6225493340539041
+   },
+   "LOW": {
+    "Vdd": 0.5,
+    "Ion": 0.0010515753739716012,
+    "Ioff": 8.41672558165296e-08,
+    "delay_vs_CMOS": 0.6792529874373079,
+    "energy_vs_CMOS": 0.5102040816326531,
+    "ED_vs_CMOS": 0.3465576466516877
+   },
+   "TALL_over_LOW_ED": 4.681903140012572
+  },
+  {
+   "lam_nm": 5.0,
+   "Ion_target_A_per_um": 0.0003,
+   "TALL": {
+    "Vdd": 0.6,
+    "Ion": 0.0003805191634051049,
+    "Ioff": 3.483359571611581e-08,
+    "delay_vs_CMOS": 2.25256160418479,
+    "energy_vs_CMOS": 0.7346938775510206,
+    "ED_vs_CMOS": 1.6549432194010705
+   },
+   "LOW": {
+    "Vdd": 0.5,
+    "Ion": 0.0010515753739716012,
+    "Ioff": 8.41672558165296e-08,
+    "delay_vs_CMOS": 0.6792529874373079,
+    "energy_vs_CMOS": 0.5102040816326531,
+    "ED_vs_CMOS": 0.3465576466516877
+   },
+   "TALL_over_LOW_ED": 4.775376435610416
+  },
+  {
+   "lam_nm": 5.0,
+   "Ion_target_A_per_um": 0.001,
+   "TALL": {
+    "Vdd": 1.2,
+    "Ion": 0.001014559151920129,
+    "Ioff": 3.578595428737891e-08,
+    "delay_vs_CMOS": 1.689685328885261,
+    "energy_vs_CMOS": 2.9387755102040822,
+    "ED_vs_CMOS": 4.965605864479135
+   },
+   "LOW": {
+    "Vdd": 0.5,
+    "Ion": 0.0010515753739716012,
+    "Ioff": 8.41672558165296e-08,
+    "delay_vs_CMOS": 0.6792529874373079,
+    "energy_vs_CMOS": 0.5102040816326531,
+    "ED_vs_CMOS": 0.3465576466516877
+   },
+   "TALL_over_LOW_ED": 14.32836906775825
+  }
+ ]
+}

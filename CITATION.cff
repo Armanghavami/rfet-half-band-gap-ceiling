@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Half a Band Gap: A First-Principles Drive Ceiling for Doping-Free Reconfigurable Transistors"
+authors:
+  - family-names: Ghavami
+    given-names: Arman
+version: 1.0.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/Armanghavami/rfet-half-band-gap-ceiling"

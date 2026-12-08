@@ -1,0 +1,632 @@
+{
+ "doc": "Paper-2 gains check, part 1: leak factor per audited RFET-type device, and the consistency test\nagainst published off-state data.\n\nLeak-factor formula (the interpretation under test):\n  If the Arrhenius-read pair (phi_n, phi_p) were the true injection barriers, the gate could at best\n  balance the two carriers at the switch-off point at an activation energy Ea_min = (phi_n+phi_p)/2.\n  With correct barriers (sum = Eg) the balanced off point sits at Eg/2. The extra, gate-uncontrolled\n  off-current would then be\n      L = exp[(Eg/2 - Ea_min)/kT] = exp[(Eg - sum)/(2kT)] = exp(|delta|/(2kT)),  kT = 25.85 meV (300 K)\n  (about 7x per 0.1 eV of shortfall; order of magnitude only, prefactor ignored).\n  Range: from the band-gap range in the audit database.\n\nConsistency test (prefactor-free to first order): in the same device, the on-branch Arrhenius\nreading Ea_on (the published barrier) and the measured on/off ratio R imply an off-point\nactivation energy of at least\n      Ea_off_implied = Ea_on + kT ln R,\n  assuming equal prefactors for on- and off-current (the on-current is tunnelling-assisted, so its\n  prefactor is if anything smaller, which makes this a lower bound). Where a paper reports the\n  off-point activation energy directly, that value is used instead. The measured leak factor is\n      L_meas = exp[(Eg/2 - Ea_off)/kT]   (<= 1 means: no leak beyond thermionic over Eg/2).",
+ "kT_eV": 0.025851999,
+ "rows": [
+  {
+   "study": "Behrle/TU Wien Al/Ge NW (worked case)",
+   "family": "group IV",
+   "channel": "Ge NW 35 nm",
+   "contact": "Al",
+   "sum_eV": 0.31,
+   "gap_eV": [
+    0.62,
+    0.66
+   ],
+   "delta_eV": -0.31,
+   "Ea_min_eV": 0.155,
+   "L_pred": [
+    401.6848711225919,
+    870.7043166479849
+   ],
+   "log10_L_pred": [
+    2.603885474968649,
+    2.939870697545249
+   ],
+   "measured_source": "Behrle et al., Nanoscale Adv. 2025 (PMC11869317): at the intrinsic off-point (V_TG ~ 2 V) Ea 'close to the band gap of bulk Ge'; I_on p 23.7 uA (677 uA/um), n 1.8 nA (0.05 uA/um) at V_D=0.5 V",
+   "test_kind": "direct",
+   "Ea_off_eV": [
+    0.6,
+    0.67
+   ],
+   "L_meas_upper": [
+    1.3434276192951665e-05,
+    2.912054476822536e-05
+   ],
+   "log10_L_meas_upper": [
+    -4.871785727360697,
+    -4.535800504784097
+   ],
+   "contradiction_decades": 2.603885474968649
+  },
+  {
+   "study": "Behrle thesis Al/Si NW",
+   "family": "group IV",
+   "channel": "Si NW",
+   "contact": "Al",
+   "sum_eV": 0.54,
+   "gap_eV": [
+    1.1,
+    1.12
+   ],
+   "delta_eV": -0.56,
+   "Ea_min_eV": 0.27,
+   "L_pred": [
+    50558.376078092806,
+    74436.46279392818
+   ],
+   "log10_L_pred": [
+    4.703793116072398,
+    4.871785727360698
+   ],
+   "measured_source": "Off-point Ea 0.55-0.605 eV and >0.56 eV for Al-Si NW/nanosheet devices of the same group (Boeckle 2022 AEM; Bazikova 2025 thesis; Wind 2025 thesis, as recorded in the audit DB); Al-Si NW off-current at 100 fA instrument floor (Behrle et al., ACS AMI 2024, PMC11040577); I_on/I_off 1e7 (Boeckle et al. AEM 2023)",
+   "test_kind": "direct (same-group Al-Si)",
+   "Ea_off_eV": [
+    0.55,
+    0.605
+   ],
+   "L_meas_upper": [
+    1.0,
+    1.4722874539908717
+   ],
+   "log10_L_meas_upper": [
+    0.0,
+    0.1679926112883001
+   ],
+   "contradiction_decades": 4.535800504784098
+  },
+  {
+   "study": "Behrle thesis Al/SiGe NW",
+   "family": "group IV",
+   "channel": "Si0.5Ge0.5 NW",
+   "contact": "Al",
+   "sum_eV": 0.301,
+   "gap_eV": [
+    0.9,
+    1.0
+   ],
+   "delta_eV": -0.599,
+   "Ea_min_eV": 0.1505,
+   "L_pred": [
+    107492.63477085592,
+    743604.0809189976
+   ],
+   "log10_L_pred": [
+    5.031378708084582,
+    5.871341764526083
+   ]
+  },
+  {
+   "study": "Zhou 2023 graphene/WSe2",
+   "family": "TMD",
+   "channel": "WSe2 6.2 nm",
+   "contact": "multilayer graphene",
+   "sum_eV": 0.221,
+   "gap_eV": [
+    1.2,
+    1.3
+   ],
+   "delta_eV": -0.979,
+   "Ea_min_eV": 0.1105,
+   "L_pred": [
+    167200789.0277567,
+    1156648446.8350337
+   ],
+   "log10_L_pred": [
+    8.223238322562281,
+    9.06320137900378
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 few-layer",
+   "contact": "Cr/Au",
+   "sum_eV": 0.328,
+   "gap_eV": [
+    0.9,
+    1.1
+   ],
+   "delta_eV": -0.572,
+   "Ea_min_eV": 0.164,
+   "L_pred": [
+    63765.92776369349,
+    3051509.9875050583
+   ],
+   "log10_L_pred": [
+    4.804588682845377,
+    6.484514795728376
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 few-layer",
+   "contact": "graphene",
+   "sum_eV": 0.176,
+   "gap_eV": [
+    0.9,
+    1.1
+   ],
+   "delta_eV": -0.724,
+   "Ea_min_eV": 0.088,
+   "L_pred": [
+    1205958.9601671423,
+    57711005.55627067
+   ],
+   "log10_L_pred": [
+    6.081332528636456,
+    7.761258641519458
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 few-layer",
+   "contact": "graphene/Cr",
+   "sum_eV": 0.091,
+   "gap_eV": [
+    0.9,
+    1.1
+   ],
+   "delta_eV": -0.809,
+   "Ea_min_eV": 0.0455,
+   "L_pred": [
+    6241674.6425379,
+    298694509.410181
+   ],
+   "log10_L_pred": [
+    6.795301126611733,
+    8.475227239494732
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 1L",
+   "contact": "Pd/Au",
+   "sum_eV": 0.277,
+   "gap_eV": [
+    1.1,
+    1.6
+   ],
+   "delta_eV": -0.823,
+   "Ea_min_eV": 0.1385,
+   "L_pred": [
+    8182687.290766147,
+    129631706053.88803
+   ],
+   "log10_L_pred": [
+    6.912895954513543,
+    11.11271123672104
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 1L",
+   "contact": "graphene/Pd",
+   "sum_eV": 0.185,
+   "gap_eV": [
+    1.1,
+    1.6
+   ],
+   "delta_eV": -0.915,
+   "Ea_min_eV": 0.0925,
+   "L_pred": [
+    48491092.231797375,
+    768205210715.7812
+   ],
+   "log10_L_pred": [
+    7.685661966439721,
+    11.88547724864722
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 1L on hBN",
+   "contact": "Pd/Au",
+   "sum_eV": 0.41,
+   "gap_eV": [
+    1.1,
+    1.6
+   ],
+   "delta_eV": -0.69,
+   "Ea_min_eV": 0.205,
+   "L_pred": [
+    624805.8533068876,
+    9898294513.591742
+   ],
+   "log10_L_pred": [
+    5.795745089446348,
+    9.995560371653847
+   ]
+  },
+  {
+   "study": "Wang J. 2019 Adv Sci",
+   "family": "TMD",
+   "channel": "MoTe2 1L on hBN",
+   "contact": "graphene/Pd",
+   "sum_eV": 0.141,
+   "gap_eV": [
+    1.1,
+    1.6
+   ],
+   "delta_eV": -0.959,
+   "Ea_min_eV": 0.0705,
+   "L_pred": [
+    113565315.36999281,
+    1799123571124.714
+   ],
+   "log10_L_pred": [
+    8.055245711273983,
+    12.25506099348148
+   ]
+  },
+  {
+   "study": "Pradhan 2018 Sci Rep",
+   "family": "TMD",
+   "channel": "ReSe2 10L (6.7 nm)",
+   "contact": "Cr/Au",
+   "sum_eV": 0.216,
+   "gap_eV": [
+    1.19,
+    1.37
+   ],
+   "delta_eV": -0.974,
+   "Ea_min_eV": 0.108,
+   "L_pred": [
+    151788954.54160115,
+    4933710601.582172
+   ],
+   "log10_L_pred": [
+    8.181240169740205,
+    9.693173671334907
+   ],
+   "measured_source": "Pradhan et al., Sci. Rep. 2018 (PMC6109127): on/off ~1e7 (n), ~1e6 (p), SS ~3.5 V/dec (back gate)",
+   "test_kind": "implied from on/off",
+   "Ea_off_eV": [
+    0.5571585651289819,
+    0.5571585651289819
+   ],
+   "L_meas_upper": [
+    4.322232711957332,
+    140.48878205854317
+   ],
+   "log10_L_meas_upper": [
+    0.6357081458878461,
+    2.147641647482547
+   ],
+   "contradiction_decades": 6.033598522257658
+  },
+  {
+   "study": "Niu 2025 Adv Mater",
+   "family": "other 2D",
+   "channel": "Te ~6 nm",
+   "contact": "Ni (NiTe_x)",
+   "sum_eV": 0.06,
+   "gap_eV": [
+    0.35,
+    0.5
+   ],
+   "delta_eV": -0.29,
+   "Ea_min_eV": 0.03,
+   "L_pred": [
+    272.8304652965428,
+    4964.064871754584
+   ],
+   "log10_L_pred": [
+    2.4358928636803485,
+    3.695837448342598
+   ]
+  },
+  {
+   "study": "Gangavarapu 2017 IEEE TED",
+   "family": "CNT",
+   "channel": "SWCNT d~1.4 nm",
+   "contact": "few-layer graphene",
+   "sum_eV": 0.0,
+   "gap_eV": [
+    0.49,
+    0.65
+   ],
+   "delta_eV": -0.49,
+   "Ea_min_eV": 0.0,
+   "L_pred": [
+    13056.265609956055,
+    288243.72851212573
+   ],
+   "log10_L_pred": [
+    4.1158189765633475,
+    5.459759866869748
+   ]
+  },
+  {
+   "study": "Pacheco-Sanchez 2022 JAP",
+   "family": "CNT",
+   "channel": "SWCNT network d1 (6,5)-rich 0.76 nm",
+   "contact": "not stated",
+   "sum_eV": 0.12,
+   "gap_eV": [
+    0.9,
+    1.3
+   ],
+   "delta_eV": -0.78,
+   "Ea_min_eV": 0.06,
+   "L_pred": [
+    3562147.021399564,
+    8157631175.429964
+   ],
+   "log10_L_pred": [
+    6.551711840243697,
+    9.911564066009696
+   ]
+  },
+  {
+   "study": "Pacheco-Sanchez 2022 JAP",
+   "family": "CNT",
+   "channel": "SWCNT network d2 0.76-1.31 nm",
+   "contact": "not stated",
+   "sum_eV": 0.168,
+   "gap_eV": [
+    0.6,
+    1.3
+   ],
+   "delta_eV": -0.432,
+   "Ea_min_eV": 0.084,
+   "L_pred": [
+    4252.46163164555,
+    3223901756.845315
+   ],
+   "log10_L_pred": [
+    3.628640403827278,
+    9.508381798917776
+   ]
+  },
+  {
+   "study": "Zhou 2023 graphene/WSe2 (bottom contact)",
+   "family": "TMD",
+   "channel": "WSe2 (bottom-contact device)",
+   "contact": "multilayer graphene, bottom",
+   "sum_eV": 0.298,
+   "gap_eV": [
+    1.2,
+    1.3
+   ],
+   "delta_eV": -0.902,
+   "Ea_min_eV": 0.149,
+   "L_pred": [
+    37710888.86780366,
+    260873416.2760012
+   ],
+   "log10_L_pred": [
+    7.576466769102326,
+    8.416429825543826
+   ]
+  },
+  {
+   "study": "Pacheco-Sanchez 2022 JAP (re-analysis of Jeon et al. ESSDERC 2017 Si NW array)",
+   "family": "group IV",
+   "channel": "Si NW array d 20 nm (L 1 um)",
+   "contact": "not stated",
+   "sum_eV": 0.24,
+   "gap_eV": [
+    1.1,
+    1.14
+   ],
+   "delta_eV": -0.86,
+   "Ea_min_eV": 0.12,
+   "L_pred": [
+    16737179.946886035,
+    36280019.1790645
+   ],
+   "log10_L_pred": [
+    7.223682285396897,
+    7.559667507973495
+   ]
+  },
+  {
+   "study": "Pacheco-Sanchez 2022 JAP (re-analysis of Jeon et al. Nano Lett 2015 Si NW array)",
+   "family": "group IV",
+   "channel": "Si NW array d 20 nm (L 6 um)",
+   "contact": "not stated",
+   "sum_eV": 0.577,
+   "gap_eV": [
+    1.1,
+    1.14
+   ],
+   "delta_eV": -0.523,
+   "Ea_min_eV": 0.2885,
+   "L_pred": [
+    24717.62762238544,
+    53578.679744550405
+   ],
+   "log10_L_pred": [
+    4.393006785189044,
+    4.728992007765642
+   ]
+  },
+  {
+   "study": "Ghosh 2025 ACS AEM (NiSi2/Si NW, SiO2 shell)",
+   "family": "group IV",
+   "channel": "Si NW ~40 nm, SiO2 shell",
+   "contact": "NiSi2",
+   "sum_eV": 0.36,
+   "gap_eV": [
+    1.1,
+    1.14
+   ],
+   "delta_eV": -0.74,
+   "Ea_min_eV": 0.18,
+   "L_pred": [
+    1643336.9398225837,
+    3562147.0213995576
+   ],
+   "log10_L_pred": [
+    6.215726617667098,
+    6.551711840243696
+   ],
+   "measured_source": "Ghosh et al., ACS AEM 2025 (PMC11948323) Table 2: I_on 3.3e-7 (n)/4.1e-7 A (p), I_on/I_off ~1e7, SS 260/210 mV/dec, V_DS = 1 V, 25 nm wide wire; array: 2.3e-5 A, 1e8, SS 306/228; I_off pA-fA",
+   "test_kind": "implied from on/off",
+   "Ea_off_eV": [
+    0.6166849926504789,
+    0.6166849926504789
+   ],
+   "L_meas_upper": [
+    0.07581260070294316,
+    0.16433369398225703
+   ],
+   "log10_L_meas_upper": [
+    -1.1202586049095038,
+    -0.7842733823329054
+   ],
+   "contradiction_decades": 6.215726617667098
+  },
+  {
+   "study": "Ghosh 2025 ACS AEM (NiSi2/Si NW, SiO2+Al2O3 shell)",
+   "family": "group IV",
+   "channel": "Si NW ~40 nm, SiO2+Al2O3 shell",
+   "contact": "NiSi2",
+   "sum_eV": 0.568,
+   "gap_eV": [
+    1.1,
+    1.14
+   ],
+   "delta_eV": -0.532,
+   "Ea_min_eV": 0.284,
+   "L_pred": [
+    29417.344081144787,
+    63765.92776369338
+   ],
+   "log10_L_pred": [
+    4.468603460268779,
+    4.804588682845377
+   ],
+   "measured_source": "Ghosh et al. 2025 Table 2: I_on 1.3e-6/1.94e-6 A, I_on/I_off ~1e7, SS 469/200 mV/dec",
+   "test_kind": "implied from on/off",
+   "Ea_off_eV": [
+    0.7376849926504789,
+    0.7376849926504789
+   ],
+   "L_meas_upper": [
+    0.0007031221808491743,
+    0.0015241089769832906
+   ],
+   "log10_L_meas_upper": [
+    -3.1529692014979327,
+    -2.8169839789213342
+   ],
+   "contradiction_decades": 4.468603460268779
+  },
+  {
+   "study": "Wang F. 2016 APL (G/MoTe2/G)",
+   "family": "TMD",
+   "channel": "MoTe2 8.9 nm",
+   "contact": "graphene",
+   "sum_eV": 0.177,
+   "gap_eV": [
+    0.88,
+    1.0
+   ],
+   "delta_eV": -0.703,
+   "Ea_min_eV": 0.0885,
+   "L_pred": [
+    803415.6491479063,
+    8182687.290766132
+   ],
+   "log10_L_pred": [
+    5.904940286783742,
+    6.912895954513542
+   ]
+  },
+  {
+   "study": "Wang F. 2016 APL (G/MoTe2/G)",
+   "family": "TMD",
+   "channel": "MoTe2 9.4 nm",
+   "contact": "graphene",
+   "sum_eV": 0.3,
+   "gap_eV": [
+    0.88,
+    1.0
+   ],
+   "delta_eV": -0.58,
+   "Ea_min_eV": 0.15,
+   "L_pred": [
+    74436.46279392818,
+    758126.007029433
+   ],
+   "log10_L_pred": [
+    4.871785727360698,
+    5.879741395090497
+   ]
+  },
+  {
+   "study": "Wang F. 2016 APL (G/MoTe2/G)",
+   "family": "TMD",
+   "channel": "MoTe2 6.2 nm",
+   "contact": "graphene",
+   "sum_eV": 0.462,
+   "gap_eV": [
+    0.88,
+    1.0
+   ],
+   "delta_eV": -0.418,
+   "Ea_min_eV": 0.231,
+   "L_pred": [
+    3243.7365612834265,
+    33037.04870916821
+   ],
+   "log10_L_pred": [
+    3.5110455759254684,
+    4.519001243655268
+   ]
+  },
+  {
+   "study": "Wind 2022 ACS AMI / Boeckle 2022 Al/Si NW + nanosheet (eSBH at V_BG=+-40 V)",
+   "family": "group IV",
+   "channel": "Si NW 80 nm / nanosheet 15 nm",
+   "contact": "Al",
+   "sum_eV": 0.201,
+   "gap_eV": [
+    1.1,
+    1.12
+   ],
+   "delta_eV": -0.899,
+   "Ea_min_eV": 0.1005,
+   "L_pred": [
+    35585074.33754938,
+    52391458.496506535
+   ],
+   "log10_L_pred": [
+    7.551267877409081,
+    7.7192604886973815
+   ],
+   "measured_source": "Wind et al., ACS AMI 2022 (PMC9185687): eSBH 82/119 meV; top-gated nanosheet I_on/I_off up to 1e8, J_on 7e8 / 4.8e8 A m^-2, J_off ~1 A m^-2 at V_D = 1 V",
+   "test_kind": "implied from on/off",
+   "Ea_off_eV": [
+    0.5952114201719758,
+    0.5952114201719758
+   ],
+   "L_meas_upper": [
+    0.1739728774183427,
+    0.25613808475771777
+   ],
+   "log10_L_meas_upper": [
+    -0.7595184534742727,
+    -0.5915258421859726
+   ],
+   "contradiction_decades": 7.551267877409081,
+   "note": "not in the 25 tested pairs (flat-band class); shown because full off-state data exist"
+  }
+ ],
+ "absolute_check": {
+  "J_TE_over_Eg2_Si_A_per_m2": 39.43431488359955,
+  "I_TE_Ghosh_wire_A": 1.971715744179977e-14,
+  "I_off_measured_Ghosh_A": 3.3000000000000005e-14,
+  "I_off_predicted_with_leak_A": 3.240193317240732e-08,
+  "Ion_over_Ioff_predicted_with_leak": 10.184577514066964,
+  "Wind2022_J_off_measured_A_per_m2": 1.0,
+  "Wind2022_J_off_predicted_with_leak_A_per_m2": 1403273026.5832198,
+  "Wind2022_J_on_measured_A_per_m2": 700000000.0
+ }
+}

@@ -1,0 +1,227 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Ea}{E_{\mathrm a}}
+\newcommand{\Eg}{E_{\mathrm g}}
+\newcommand{\pn}{\phi_{\mathrm n}}
+\newcommand{\pp}{\phi_{\mathrm p}}
+\newcommand{\Ion}{I_{\mathrm{on}}}
+\newcommand{\Ioff}{I_{\mathrm{off}}}
+\newcommand{\PED}{P_{ED}}
+\newcommand{\uAum}{$\mu$A/$\mu$m}
+
+\begin{document}
+
+\title{Half a Band Gap: A First-Principles Drive Ceiling for Doping-Free Reconfigurable Transistors}
+
+\author{Arman~Ghavami%
+\thanks{This work received no external funding.}%
+\thanks{A. Ghavami is an independent researcher in Vienna, Austria.}}
+
+\markboth{IEEE Transactions on Electron Devices}{Ghavami: Half a Band Gap}
+
+\maketitle
+
+\begin{abstract}
+Reconfigurable field-effect transistors (RFETs) switch between n- and p-type with a gate at a doping-free Schottky contact and promise logic with fewer transistors. We show that one identity limits how fast they can be. At one contact the electron and hole barriers add up to the band gap, so the slower carrier always faces at least half the gap, and without doping the only way through is a wall whose thickness is the electrostatic screening length $\lambda$. Ballistic two-band transport through that wall gives a drive ceiling with an analytic exponent that grows linearly in $\lambda$. To break even with 0.7~V CMOS at the best published circuit gains (energy--delay penalty 2.6 per device, 4.4 with area), an ideal device needs $\lambda\le 2.1$--2.8~nm in Ge, 1.2--1.6~nm in Si$_{0.5}$Ge$_{0.5}$, 0.9--1.2~nm in Si, and $\lambda<0.9$~nm in WSe$_2$. Three-dimensional electrostatics of each published cross-section gives $\lambda\approx 5$--22~nm. Their measured energy--delay penalties are 58--4960 for Si devices and 538 for the faster branch of a Ge wire, 22--1900 times past break-even. Published data agree. Activation-energy barrier pairs that undershoot the gap would imply extra off-current of $10^{2.6}$--$10^{9.7}$; measured off-currents are 4.5--8 decades lower, so those low readings measure current through the wall, not the barrier. The measured $1.3\times10^4$ hole-to-electron asymmetry of an Al/Ge wire needs an electron barrier of 0.49--0.63~eV, as the sum predicts, while the published pair gives at most $3.1\times10^3$. At each device's own $\lambda$, measured drive is 0.06--0.15 of the ceiling in three Si devices and up to 1.1 for the Ge wire; one Si sheet exceeds it 1.5--3.8 times. The gap is geometric, so contact chemistry cannot close it; only $\lambda$ can.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Band gap, logic benchmarking, reconfigurable field-effect transistors (RFETs), Schottky barriers, screening length, tunneling.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{} reconfigurable field-effect transistor (RFET) has metal source and drain contacts on an undoped channel and two or three gates. A program gate sets which carrier the contacts inject, so one device is an n-FET or a p-FET on demand \cite{heinzig2012,mikolajick2022}. Circuit studies use this to build adders, XOR-rich logic and polymorphic gates from fewer transistors \cite{rai2019,gore2019,lu2026acc}. Whether the saving survives at the system level depends on how much current each device can carry, and here the literature is split. Device papers report steadily rising on-currents and symmetric n- and p-branches \cite{simon2020,wind2024,ghosh2025}. Circuit papers that use calibrated device models find that RFET circuits lose to 7~nm CMOS in energy--delay product once the lower drive is included \cite{lu2023,lu2025fpga}, and that RFET logic needs fewer transistors but more area \cite{rai2018}. A technology review concludes that the benefits so far remain small \cite{mikolajick2022}.
+
+What is missing is a reason that does not depend on a particular process. This paper gives one. It starts from an identity, $\pn+\pp=\Eg$ at one contact, and asks what the best possible doping-free contact can deliver. The answer is a drive ceiling set by the band gap and the screening length $\lambda$ (Sections~II--III). Section~IV tests the picture on published data in four ways. Section~V turns the ceiling into a break-even condition against CMOS, Section~VI states falsifiable predictions and a design rule, and Section~VII lists what the model leaves out.
+
+The tunneling physics of Schottky-barrier MOSFETs is old: the barrier is thinned by the gate over a length set by the device geometry, and thin bodies and thin oxides help \cite{knoch2002}. The circuit-level loss of RFETs against CMOS has also been reported, using TCAD devices \cite{lu2023,lu2025fpga}. What is new here is a closed-form bound that ties the two, applies to any doping-free reconfigurable contact in any material, places every built device on one axis, and is checked against measured off-currents, measured p/n asymmetry and measured drive. A companion audit showed that most published activation-energy barrier pairs of such devices undershoot the gap \cite{ghavami2026}; Section~IV-B uses that result.
+
+\section{The Half-Gap Bound}
+At a metal--semiconductor contact the metal Fermi level sits $\pn$ below the conduction band and $\pp$ above the valence band, so
+\begin{equation}
+\pn+\pp=\Eg \quad\Rightarrow\quad \max(\pn,\pp)\ge \Eg/2. \label{eq:sum}
+\end{equation}
+Confinement adds to $\Eg$, it does not remove the identity. An RFET needs both carriers from the same contact, so one of them always faces at least half the gap. The best case for the slower branch is the symmetric contact, $\pn=\pp=\Eg/2$: 0.33~eV in Ge, about 0.48~eV in Si$_{0.5}$Ge$_{0.5}$, 0.56~eV in Si and about 0.65~eV in WSe$_2$. Contact engineering can move the Fermi level, but it can only trade one barrier for the other.
+
+A CMOS transistor faces the same contact physics and escapes it by doping. At $10^{20}$~cm$^{-3}$ and above, the depletion wall under a silicide is about a nanometer thick and carriers tunnel through it almost freely. An RFET gives up doping by design, because doping would fix the polarity. Its wall is thinned only by the gate field, over the screening length $\lambda$ of the geometry \cite{yan1992,auth1997}. Fig.~\ref{fig:bound}(a) sketches the band at the contact: the barrier height is pinned at $\ge\Eg/2$ by (\ref{eq:sum}), and its thickness is set by $\lambda$.
+
+Fig.~\ref{fig:bound}(b) shows published barrier pairs from gated devices, normalized to the gap \cite{ghavami2026}. Pairs from fits that include tunneling and pairs from thick-wall diodes scatter about the sum line. Of 25 pairs read from activation energies, 24 sit in the square where both barriers are below $\Eg/2$, which (\ref{eq:sum}) forbids at one contact. Section~IV-B shows what those readings measure instead.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_bound.pdf}
+\caption{(a) Band edges at a doping-free contact (Ge, illustration). The barriers add to $\Eg$, so the slower carrier faces at least $\Eg/2$; the wall it must tunnel through thins over the screening length $\lambda$. The gate lowers the band in the channel by $\alpha V$; $a=\alpha V-\Eg/2$ is the band bending beyond the half gap. (b) Published electron and hole barriers of gated devices, normalized to the gap (data of \cite{ghavami2026}). 24 of the 25 activation-energy pairs fall in the shaded square, where both barriers are below $\Eg/2$; 1 of 32 tunnelling fits and none of 11 thick-wall diodes do. The star marks the best contact for the slower branch.}
+\label{fig:bound}
+\end{figure*}
+
+\section{The Drive Ceiling}
+\subsection{Model}
+We compute the most current a three-gate RFET can carry through a contact with $\pn=\pp=\Eg/2$. The band follows the one-dimensional screening-length form $E_c(x)=E_c^{\infty}+(\Eg/2+\alpha V)\,e^{-x/\lambda}$ referred to the metal Fermi level, with an ideal gate ($\alpha=1$) and no mobile charge, which keeps the wall as thin as the geometry allows; Section~IV-A tests this form against three-dimensional electrostatics. Transmission is computed by WKB with the two-band (Kane) dispersion, which joins the conduction and valence bands across the gap, and current by the ballistic Landauer formula with a single effective mass per material ($m^*=0.10\,m_0$ for Ge, $0.15$ for Si$_{0.5}$Ge$_{0.5}$, $0.20$ for Si and $0.35$ for WSe$_2$; sensitivity below). At each $\lambda$ and supply $V_{DD}$ the gate window is chosen to give the largest on-current with $\Ioff\le100$~nA/$\mu$m and $\Ion/\Ioff\ge10^4$. Every simplification raises the current: no scattering, no series resistance, no image-force or interface-state penalty beyond the barrier itself, an ideal gate. The result is therefore an upper bound.
+
+\subsection{Analytic exponent}
+For the exponential band, the WKB exponent of a carrier at the Fermi level has a closed form,
+\begin{equation}
+T\simeq e^{-B},\qquad B=\frac{4\lambda\sqrt{2m^*}}{\hbar}\,g(\phi,a), \label{eq:B}
+\end{equation}
+\begin{equation}
+g(\phi,a)=\sqrt{\phi}-\sqrt{a}\,\arctan\sqrt{\phi/a},\qquad a=\alpha V-\Eg/2,
+\end{equation}
+with $\phi=\Eg/2$. The exponent is linear in $\lambda$, grows as $\sqrt{m^*}$, and grows with the barrier through $g$. At 0.7~V, $B/\lambda$ is 0.74~nm$^{-1}$ in Ge, 1.83 in Si$_{0.5}$Ge$_{0.5}$, 3.06 in Si and 6.25 in WSe$_2$: each extra nanometer of $\lambda$ costs a factor of 2.1 in Ge, 21 in Si and about 500 in WSe$_2$. A higher supply raises $a$ and shrinks $g$, but the energy cost grows as $V^2$ and the delay cost as $V$.
+
+\subsection{Ceiling map}
+Fig.~\ref{fig:ceiling}(a) shows the ceiling on $\Ion$ at 0.7~V. In Ge it is 1250~\uAum{} at $\lambda=1$~nm, 380 at 2~nm, 26 at 5~nm, 1.0 at 10~nm and 0.11 at 15~nm. In Si it is 58~\uAum{} at 1~nm and 3.4 at 2~nm. Every RFET built so far has $\lambda\ge5$~nm (shaded). Using the published Ge barrier of 0.27~eV instead of $\Eg/2$ (dashed) changes little; in a narrow gap $\lambda$ dominates.
+
+To compare with CMOS we use the per-device energy--delay penalty against a 0.7~V, 1~mA/$\mu$m reference with the same capacitance per width \cite{irds2022}:
+\begin{equation}
+\PED(V)=\left(\frac{V}{0.7\,\mathrm{V}}\right)^{3}\frac{1~\mathrm{mA}/\mu\mathrm{m}}{\Ion(V)}, \label{eq:ped}
+\end{equation}
+($CV^2$ energy times $CV/I$ delay), minimized over $V_{DD}$ from 0.5 to 5~V. Fig.~\ref{fig:ceiling}(b) shows the result. An ideal Ge contact ties CMOS near $\lambda=1.2$~nm and reaches 0.79 at 1~nm. At $\lambda=5$~nm the best Ge penalty is 14, at 10~nm 68. For Si it is 3.2 at 1~nm and 86 at 5~nm.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_ceiling.pdf}
+\caption{Drive ceiling of an ideal doping-free contact ($\pn=\pp=\Eg/2$, ballistic, ideal gate). (a) Largest $\Ion$ at 0.7~V that meets $\Ioff\le100$~nA/$\mu$m and $\Ion/\Ioff\ge10^4$, against screening length. Dashed: Ge with the published electron barrier of 0.27~eV. Horizontal lines: CMOS reference and the $\Ion$ needed to break even with the best published circuit gains (Section~V). (b) Smallest per-device energy--delay penalty (\ref{eq:ped}) over all supplies up to 5~V, with the break-even levels 2.6 ($E\times D$) and 4.4 ($E\times D\times A$). Shaded: the range of $\lambda$ of every published RFET.}
+\label{fig:ceiling}
+\end{figure*}
+
+\section{Evidence From Published Devices}
+\subsection{Where real devices sit}
+Table~\ref{tab:dev} lists five well-documented RFETs with their measured on-currents per width. For each we solve Laplace's equation in three dimensions for the published cross-section (finite volumes; the metal fills the channel for $z<0$, the gate starts at $z=0$; tri-gate, $\Omega$, planar or partly wrapped gate as published, with variants where the coverage is uncertain). We define $\lambda_{\mathrm{2D}}$ as the length of the exponential wall of Section~III that carries the same two-band WKB current at the device's own bias, with transmission summed over the cross-section. The solver reproduces the exact Bessel decay length of a gate-all-around cylinder to 0.4\% and an axisymmetric solve of the same wire to 0.3\%; halving the mesh moves the potential by under 1\% and $\lambda_{\mathrm{2D}}$ by at most 6\%.
+
+$\lambda_{\mathrm{2D}}$ is shorter than the closed-form estimate \cite{yan1992,auth1997} in every device (Table~\ref{tab:dev}): 5.5 against 6.5~nm for the $\Omega$-gate Si device of Simon \emph{et al.} \cite{simon2020}, the nearest to break-even, and 17 against 32~nm for the partly wrapped 80~nm wire of B\"ockle \emph{et al.} \cite{boeckle2023}. Current flows near the gated surface, where the wall is thinnest, so an exponential fitted to the cross-section average of the potential underestimates the current by 1.5 (Ge wire) to 27 (B\"ockle). For an ideal gate-all-around wire the two agree within 8\%, and the Auth--Plummer length is within 1--16\% of the exact one. All five devices have $\lambda_{\mathrm{2D}}$ between 5 and 22~nm.
+
+For the penalty we use each device's measured current at its quoted gate bias but charge energy at the lowest supply at which it works as logic, which is generous to the RFET. Even so the penalties are 58--91 (Simon), 205--214 (Ghosh), 1230--3330 (Wind), 920--4960 (B\"ockle) and 538 for the faster branch of the Al/Ge wire of Behrle \emph{et al.} \cite{behrle2025}, whose electron branch is $1.4\times10^4$ times weaker. Against the break-even penalty of 2.6 this is 22--1900 times too slow. Fig.~\ref{fig:dev} places these devices on the ceiling at $\lambda_{\mathrm{2D}}$. They sit near or below the ideal curves only because of the generous accounting; evaluated self-consistently at their own bias, the penalties are 1280--$7.8\times10^4$.
+
+\begin{table}[!t]
+\centering
+\caption{Published RFETs Used in Sections IV and V}
+\label{tab:dev}
+\setlength{\tabcolsep}{1.4pt}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Device & $\lambda_{\mathrm{cf}}$ & $\lambda_{\mathrm{2D}}$ & $V_G/V_D$ & $\Ion$ & $\PED$ & $I/I_{\mathrm{ceil}}$\\
+ & (nm) & (nm) & (V) & (\uAum) & & \\
+\midrule
+Simon \cite{simon2020}, Si & 5.8--8.3 & 5.2--5.7 & 2.8/1 & 32/50 & 58--91 & 0.06--0.12\\
+Ghosh \cite{ghosh2025}, Si & 11--20 & 9.3--9.9 & 5/1 & 46/48 & 205--214 & 0.07--0.12\\
+Wind \cite{wind2024}, Si & 20--26 & 21.9--22.1 & 4/2 & 7/19 & 1230--3330 & 1.5--3.8\\
+B\"ockle \cite{boeckle2023}, Si & 30--40 & 16.5--17.8 & 5/1 & 4.7/25 & 920--4960 & 0.06--0.15\\
+Behrle \cite{behrle2025}, Ge & 15--21 & 13.0--17.6 & 5/0.5 & 0.05/677 & 538$^{a}$ & 0.5--1.1$^{a}$\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\footnotesize $\lambda_{\mathrm{cf}}$: closed-form estimate \cite{yan1992,auth1997}; $\lambda_{\mathrm{2D}}$: from 3D electrostatics, range over gate coverage, cross-section and mesh. $\Ion$: slower/faster branch. $\PED$ from (\ref{eq:ped}) at the logic supply (1.0, 1.5, 2.0, 2.0, 5.0~V). $I/I_{\mathrm{ceil}}$: measured slower branch over the ceiling at the device's own bias and $\lambda_{\mathrm{2D}}$ range, both masses. $^{a}$Faster (hole) branch; the electron branch has $\PED=7.3\times10^6$ and $I/I_{\mathrm{ceil}}=3$--$8\times10^{-5}$.}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig3_devices.pdf}
+\caption{Per-device energy--delay penalty against CMOS for published RFETs (filled: slower branch; open: faster branch; bars: range of $\lambda_{\mathrm{2D}}$; crosses and arrows: the closed-form $\lambda$ moved to $\lambda_{\mathrm{2D}}$), with the ceiling of ideal Ge and Si contacts. Measured penalties use current at the quoted gate bias and energy at the logic supply. Dashed and dotted lines: break-even with the best published circuit gains.}
+\label{fig:dev}
+\end{figure}
+
+\subsection{Low barrier readings are current through the wall}
+If the activation-energy pairs in the shaded square of Fig.~\ref{fig:bound}(b) were the true barriers, the contact could not switch off. With $\pn+\pp<\Eg$, the best the gate can do at the off-point is balance the two carriers at an activation energy $(\pn+\pp)/2$ instead of $\Eg/2$, which raises the off-current by
+\begin{equation}
+L=\exp\!\left[\frac{\Eg-(\pn+\pp)}{2kT}\right], \label{eq:L}
+\end{equation}
+about a factor of 7 per 0.1~eV of shortfall. The measured off-state gives the same factor directly, $L_{\mathrm{meas}}=\exp[(\Eg/2-\Ea^{\mathrm{off}})/kT]$, from the off-point activation energy where it is reported and otherwise from the on/off ratio.
+
+Fig.~\ref{fig:ev}(a) compares the two for every device where both are available. The predicted extra off-current is $10^{2.6}$ to $10^{9.7}$. The measured value is $10^{-4.9}$ to $10^{2.1}$: at or below thermionic emission over $\Eg/2$ in five of six devices, and within two decades of it in the sixth, a back-gated ReSe$_2$ flake. The difference is 4.5 to 8 decades. In absolute terms, thermionic emission over $\Eg/2$ in the 25~nm Si wires of Ghosh \emph{et al.} \cite{ghosh2025} gives about 20~fA; 33~fA is measured. With the published pair it would be about 32~nA and the on/off ratio about 10, not the measured $10^7$.
+
+So the off-state shows a full barrier of at least $\Eg/2$, and the contact does not leak. The low on-state readings are not barrier heights. They are the activation energy of current that goes through the wall by tunneling at the reading point, which is exactly the quantity that the ceiling of Section~III bounds.
+
+\subsection{The p/n asymmetry of an Al/Ge wire}
+The Al/Ge wire of Behrle \emph{et al.} \cite{behrle2025} carries 23.7~$\mu$A as a p-FET and 1.8~nA as an n-FET at the same bias, a ratio of $1.3\times10^4$. Its published barriers are both small: $\pn=0.27$--0.32~eV, with a pair sum of only 0.31~eV against a gap of 0.66~eV. Fig.~\ref{fig:ev}(b) shows the ratio $I_p/I_n$ computed with the same transport model at the measured geometry ($\lambda_{\mathrm{2D}}=13$--17.6~nm), for barriers that obey the sum, against $\pn$. The measured ratio requires $\pn=0.49$--0.63~eV (so $\pp=0.03$--0.17~eV); at the strongest bending and shortest $\lambda$ even $\pn=0.63$~eV falls short of it. The published pair, inserted directly, gives only 3 to $3.1\times10^3$. A contact pinned near the Ge valence band, as is well known for metals on Ge \cite{kasahara2011}, explains the measured asymmetry; the published pair does not. The asymmetry is the sum rule seen in the drive.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_evidence.pdf}
+\caption{(a) Extra off-current predicted by (\ref{eq:L}) if the published activation-energy pairs were the true barriers (red), and the extra off-current measured in the same devices (blue), as $\log_{10}$ of the factor above thermionic emission over $\Eg/2$. Devices: Al/Ge wire \cite{behrle2025}, Al/Si wire \cite{behrle2024ami}, ReSe$_2$ flake \cite{pradhan2018}, NiSi$_2$/Si wires with SiO$_2$ and Al$_2$O$_3$ shells \cite{ghosh2025}, Al/Si sheet \cite{wind2022}. (b) Hole-to-electron on-current ratio of an Al/Ge-like contact at the measured geometry, for barriers that obey $\pn+\pp=\Eg$, against $\pn$, for three amounts of band bending. Horizontal line: measured $1.3\times10^4$ \cite{behrle2025}. Shaded: published $\pn$ (red) and the range that reproduces the measurement (blue).}
+\label{fig:ev}
+\end{figure*}
+
+\subsection{Measured drive against the ceiling}
+At each device's own $\lambda_{\mathrm{2D}}$ and bias the ceiling and the measurement can be compared directly (last column of Table~\ref{tab:dev}). With the closed-form $\lambda$ the B\"ockle and Wind devices exceeded the ceiling 2.6--6.7 and 2.1--5.1 times at the central value. With $\lambda_{\mathrm{2D}}$ the B\"ockle wire drops to 0.06--0.15, like the Simon and Ghosh devices (0.06--0.12), because in a thick wire the current flows in the shell nearest the gate. The faster branch of the Al/Ge wire is at 0.5--1.1. The Wind sheet is not resolved: its $\lambda_{\mathrm{2D}}$ equals the planar formula, and its slower branch still exceeds the ceiling 1.5--3.8 times. Its current is read from a figure ($\pm30$\%) and normalized by the drawn width, and a non-planar Al/Si interface would shorten its wall; we cannot separate these from the published data. Four of the five devices therefore run at 0.06--1.1 of what their geometry allows, and their distance from CMOS is not a matter of process quality.
+
+\section{Circuit Break-Even}
+RFET circuits save transistors, and the saving can pay for a slower device. We take the best gains published in each metric, all obtained with equal or TCAD devices so that they are pure topology gains: area $\times0.59$ (full adder in a TIGFET design kit \cite{gore2019}), delay $\times0.56$ \cite{rai2019} and energy $\times0.69$ \cite{lu2026acc}. A circuit of RFETs then breaks even with CMOS when the per-device penalty is
+\begin{equation}
+\PED^{*}=\frac{1}{0.56\times0.69}=2.6,\qquad \PED^{*}\big|_{A}=\frac{2.6}{0.59}=4.4,
+\end{equation}
+or, at 0.7~V, when $\Ion\ge386$~\uAum{} ($E\times D$) or 228~\uAum{} ($E\times D\times A$). These gains are optimistic: they come from different circuits, they are not known to combine, and at least one system study finds no energy gain at the optimum \cite{lu2025fpga}. Using them makes the break-even condition easier to meet.
+
+Reading Fig.~\ref{fig:ceiling}(b) at these levels gives the largest $\lambda$ at which an ideal contact can break even:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Channel & $\lambda^{*}$, $E\times D$ (nm) & $\lambda^{*}$, $E\times D\times A$ (nm)\\
+\midrule
+Ge & 2.15 & 2.84\\
+Si$_{0.5}$Ge$_{0.5}$ & 1.19 & 1.60\\
+Si & 0.88 & 1.21\\
+WSe$_2$ & none above 0.75 & 0.87\\
+\bottomrule
+\end{tabular}
+\end{center}
+The result is robust to the inputs we are least sure of. Halving or doubling the Ge mass moves $\lambda^{*}$ from 2.15 to 2.49 or 1.83~nm. Using the published Ge barrier of 0.27~eV moves it to 2.35~nm. A program gate that bends the band 0.5~V further than the supply moves it to 4.4~nm. In Si$_{0.5}$Ge$_{0.5}$ the range over masses 0.10--0.25 is 1.05--1.29~nm; in Si over 0.15--0.30 it is 0.78--0.92~nm.
+
+\section{Predictions and a Design Rule}
+The ceiling makes four claims that measurements can refute.
+\begin{enumerate}
+\item No doping-free reconfigurable contact with $\lambda>3$~nm in Ge, or $\lambda>1.3$~nm in Si, will reach an energy--delay penalty below 2.6 against 0.7~V CMOS, whatever its metal or interface treatment.
+\item In a series of devices that differ only in body or oxide thickness, $\ln\Ion$ at fixed bias falls linearly with $\lambda$ with slope $B/\lambda$ from (\ref{eq:B}): about 0.7~nm$^{-1}$ in Ge and 3~nm$^{-1}$ in Si at 0.7~V.
+\item In any ambipolar contact, the off-point activation energy will be at least $\Eg/2$, while on-state Arrhenius readings will fall with gate voltage and stay below it. A pair that undershoots the sum will always be accompanied by an off-state that does not.
+\item In Al/Ge, $\ln(I_p/I_n)$ grows with $\lambda$; thinner wires and thinner oxides will make the two branches more symmetric, not because the barrier changes but because the wall does.
+\end{enumerate}
+
+The design rule follows from the table above: \emph{a doping-free RFET can match CMOS only if $\lambda\le\lambda^{*}(\Eg,m^*)$}, about 2~nm for Ge and below 1~nm for Si. For gate-all-around Ge wires with HfO$_2$ the axisymmetric solve gives $\lambda_{\mathrm{2D}}=1.8$~nm at 5~nm diameter and 2.2~nm at 8~nm with a 2~nm shell, and 1.9~nm at 10~nm with 1~nm: break-even in $E\times D$ needs $d\le7$~nm with 2~nm or $d\le10$~nm with 1~nm of HfO$_2$. In Si it needs $d\le5$~nm with 0.5~nm. Ge is therefore the only group-IV channel in which an RFET can compete, at wire sizes like those of present gate-all-around CMOS. Confinement at those sizes widens the Ge gap, which moves the device toward the SiGe curve and shrinks the margin. Si RFETs would need $\lambda$ below a nanometer, which no gated geometry reaches. Two-dimensional channels gain electrostatics from their thinness but lose more through their gap and mass, and the ceiling of WSe$_2$ stays above break-even at every $\lambda$ we computed for $E\times D$.
+
+The rule also says where effort pays. Contact chemistry, annealing and interface treatments can bring a device to its ceiling, and the data of Section~IV-D suggest the best ones are within about a decade of it. Only a shorter $\lambda$ moves the ceiling.
+
+\section{Limitations}
+The ceiling is one-dimensional along the transport direction, with $\lambda$ as the only geometric input; $\lambda_{\mathrm{2D}}$ maps each three-dimensional geometry onto it by current, so $\lambda^{*}$ can be checked against any geometry. The map uses quasi-one-dimensional WKB at each point of the cross-section, which overweights paths at the oxide interface, and on round wires the Cartesian mesh biases $\lambda_{\mathrm{2D}}$ low by up to 9\% (checked against the axisymmetric solve); both raise the ceiling. Mobile charge, solved self-consistently with Fermi--Dirac electrons in equilibrium with the source (the most charge possible), lengthens the equivalent wall of an 8~nm Ge wire with 2~nm HfO$_2$ from 2.2 to 3.0~nm at 0.7~V but shortens it to 1.2--1.6~nm at 1~V; the ceiling is an upper bound only to within this $\pm1$~nm. The transport is ballistic with a single mass per material and no anisotropy; real devices have scattering and series resistance, which lower the current further. We do not include image-force lowering or a gate-dependent barrier, which can lower the effective barrier by tens of meV; at $\lambda\ge5$~nm this changes the ceiling by less than the uncertainty in $\lambda$. The CMOS reference is a round 1~mA/$\mu$m at 0.7~V with equal capacitance per width, and the comparison is per device, not per circuit; we do not include wiring capacitance, which would dilute both sides. The circuit gains are taken as given from the literature and not re-derived. The device table covers five well-documented devices, and one exceeds its ceiling as discussed. The off-state test (Fig.~\ref{fig:ev}(a)) uses on/off ratios where the off-point activation energy is not reported, which assumes equal prefactors for on- and off-current; the on-current is tunneling-assisted, so this bound is conservative. Only public published data are used.
+
+\section{Conclusion}
+At one contact the electron and hole barriers add up to the band gap. In a doping-free transistor this puts the slower carrier behind at least half the gap and a wall as thick as the screening length. The resulting drive ceiling, with an exponent linear in $\lambda$, shows that a reconfigurable transistor can match CMOS only below $\lambda\approx2$~nm in Ge and below a nanometer in Si, while every device built so far has $\lambda_{\mathrm{2D}}$ between 5 and 22~nm and measures 22--1900 times past break-even. Published off-currents show full barriers, so the low on-state readings are current through the wall at the reading point; the measured p/n asymmetry of an Al/Ge wire matches the band-gap sum and not the published pair; and measured drive sits within about a decade of the ceiling in four of five devices. The case for reconfigurable logic therefore rests on one geometric number. Reporting $\lambda$ with every new RFET, next to $\Ion$, would show at a glance how far a device is from break-even and whether it can ever get there.
+
+\section*{Data Availability}
+All numbers in this paper are computed from published data by the scripts supplied with it, which also regenerate every figure.
+
+\section*{Acknowledgment}
+The author used AI tools for literature search, data extraction and help with code.
+
+\begin{thebibliography}{99}
+\bibitem{heinzig2012} A. Heinzig, S. Slesazeck, F. Kreupl, T. Mikolajick, and W. M. Weber, ``Reconfigurable silicon nanowire transistors,'' \emph{Nano Lett.}, vol.~12, no.~1, pp.~119--124, 2012, doi: 10.1021/nl203094h.
+\bibitem{mikolajick2022} T. Mikolajick \emph{et al.}, ``Reconfigurable field effect transistors: A technology enablers perspective,'' \emph{Solid-State Electron.}, vol.~194, 2022, Art. no.~108381, doi: 10.1016/j.sse.2022.108381.
+\bibitem{rai2019} S. Rai, J. Trommer, M. Raitza, T. Mikolajick, W. M. Weber, and A. Kumar, ``Designing efficient circuits based on runtime-reconfigurable field-effect transistors,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~27, no.~3, pp.~560--572, 2019, doi: 10.1109/TVLSI.2018.2884646.
+\bibitem{gore2019} G. Gore, P. Cadareanu, E. Giacomin, and P.-E. Gaillardon, ``A predictive process design kit for three-independent-gate field-effect transistors,'' in \emph{Proc. IFIP/IEEE Int. Conf. Very Large Scale Integr. (VLSI-SoC)}, 2019, pp.~172--177, doi: 10.1109/VLSI-SoC.2019.8920358.
+\bibitem{lu2026acc} S. Lu, Q. Qu, S. Jung, Q. Liang, and C. Pan, ``An energy-efficient RFET-based stochastic computing neural network accelerator,'' \emph{IEEE Trans. Nanotechnol.}, vol.~25, pp.~330--341, 2026, doi: 10.1109/TNANO.2026.3728685.
+\bibitem{simon2020} M. Simon \emph{et al.}, ``Top-down fabricated reconfigurable FET with two symmetric and high-current on-states,'' \emph{IEEE Electron Device Lett.}, vol.~41, no.~7, pp.~1110--1113, 2020, doi: 10.1109/LED.2020.2997319.
+\bibitem{wind2024} L. Wind \emph{et al.}, ``Reconfigurable Si field-effect transistors with symmetric on-states enabling adaptive complementary and combinational logic,'' \emph{IEEE Trans. Electron Devices}, vol.~71, no.~2, pp.~1302--1307, 2024, doi: 10.1109/TED.2023.3346361.
+\bibitem{ghosh2025} S. Ghosh \emph{et al.}, ``High-performance silicon nanowire reconfigurable field effect transistors using flash lamp annealing,'' \emph{ACS Appl. Electron. Mater.}, vol.~7, pp.~2284--2297, 2025, doi: 10.1021/acsaelm.4c01896.
+\bibitem{lu2023} S. Lu, Z. Pei, L. Shang, S. Jung, and C. Pan, ``A technology/circuit co-design framework for emerging reconfigurable devices,'' in \emph{Proc. IEEE Int. Midwest Symp. Circuits Syst. (MWSCAS)}, 2023, pp.~1123--1127, doi: 10.1109/MWSCAS57524.2023.10406005.
+\bibitem{lu2025fpga} S. Lu, L. Shang, S. Jung, Y. Zhang, Q. Liang, and C. Pan, ``Technology/system co-optimization for FPGA using emerging reconfigurable logic device,'' \emph{ACM J. Emerg. Technol. Comput. Syst.}, vol.~21, no.~3, pp.~1--21, 2025, doi: 10.1145/3750730.
+\bibitem{rai2018} S. Rai, S. Srinivasa, P. Cadareanu, X. Yin, X. S. Hu, P.-E. Gaillardon, V. Narayanan, and A. Kumar, ``Emerging reconfigurable nanotechnologies: Can they support future electronics?'' in \emph{Proc. IEEE/ACM Int. Conf. Comput.-Aided Design (ICCAD)}, 2018, pp.~1--8, doi: 10.1145/3240765.3243472.
+\bibitem{knoch2002} J. Knoch and J. Appenzeller, ``Impact of the channel thickness on the performance of Schottky barrier metal--oxide--semiconductor field-effect transistors,'' \emph{Appl. Phys. Lett.}, vol.~81, no.~16, pp.~3082--3084, 2002, doi: 10.1063/1.1513657.
+\bibitem{ghavami2026} A. Ghavami, ``When is an activation energy a Schottky barrier? A band-gap test for published barrier pairs,'' 2026. [Online]. Available: \url{https://github.com/Armanghavami/schottky-barrier-audit}
+\bibitem{yan1992} R.-H. Yan, A. Ourmazd, and K. F. Lee, ``Scaling the Si MOSFET: From bulk to SOI to bulk,'' \emph{IEEE Trans. Electron Devices}, vol.~39, no.~7, pp.~1704--1710, 1992, doi: 10.1109/16.141237.
+\bibitem{auth1997} C. P. Auth and J. D. Plummer, ``Scaling theory for cylindrical, fully-depleted, surrounding-gate MOSFET's,'' \emph{IEEE Electron Device Lett.}, vol.~18, pp.~74--76, 1997.
+\bibitem{irds2022} \emph{International Roadmap for Devices and Systems (IRDS): More Moore}, IEEE, 2022.
+\bibitem{behrle2025} R. Behrle, A. Pacheco-Sanchez, S. Barth, W. M. Weber, and M. Sistani, ``Thermionic injection analysis in germanium nanowire Schottky junction FETs by means of 1D and 3D extraction methods,'' \emph{Nanoscale Adv.}, vol.~7, pp.~2266--2271, 2025, doi: 10.1039/D4NA00957F.
+\bibitem{boeckle2023} R. B\"ockle \emph{et al.}, ``Reconfigurable complementary and combinational logic based on monolithic and single-crystalline Al-Si heterostructures,'' \emph{Adv. Electron. Mater.}, vol.~9, no.~1, 2023, Art. no.~2200567, doi: 10.1002/aelm.202200567.
+\bibitem{kasahara2011} K. Kasahara, S. Yamada, K. Sawano, M. Miyao, and K. Hamaya, ``Mechanism of Fermi level pinning at metal/germanium interfaces,'' \emph{Phys. Rev. B}, vol.~84, no.~20, 2011, Art. no.~205301, doi: 10.1103/PhysRevB.84.205301.
+\bibitem{behrle2024ami} R. Behrle \emph{et al.}, ``Understanding the electronic transport of Al--Si and Al--Ge nanojunctions by exploiting temperature-dependent bias spectroscopy,'' \emph{ACS Appl. Mater. Interfaces}, vol.~16, no.~15, pp.~19350--19358, 2024, doi: 10.1021/acsami.3c18674.
+\bibitem{pradhan2018} N. R. Pradhan \emph{et al.}, ``Phase modulators based on high mobility ambipolar ReSe$_2$ field-effect transistors,'' \emph{Sci. Rep.}, vol.~8, 2018, Art. no.~12745, doi: 10.1038/s41598-018-30969-7.
+\bibitem{wind2022} L. Wind \emph{et al.}, ``Monolithic and single-crystalline aluminum--silicon heterostructures,'' \emph{ACS Appl. Mater. Interfaces}, vol.~14, no.~22, pp.~26238--26244, 2022, doi: 10.1021/acsami.2c04599.
+\end{thebibliography}
+
+\end{document}

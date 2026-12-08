@@ -1,0 +1,65 @@
+cyl 35 13.5 15.365 [15.347, 15.362, 15.359]
+cyl 8 2 2.358 [2.35, 2.355, 2.357]
+cyl 5 1 1.382 [1.379, 1.382, 1.38]
+cyl 10 3 3.138 [3.137, 3.138, 3.136]
+3D vs axisym {'axisym_lam_eq_5V': 14.624555041342774, 'd': 35, 'tox': 13.5, 'axisym_core_contact': 15.562728798215788, 'axisym_full_plane_contact': 16.65063827854503, 'cartesian_3d': [{'h': 1.0, 'lam_fit': 15.519102706296867, 'lam_eq_5V': 13.96625651007278}, {'h': 0.5, 'lam_fit': 15.5385718817892, 'lam_eq_5V': 13.27075862250591}], 'lam_exact': 15.364899347478213}
+SC {'d': 8.0, 'tox': 2.0, 'V': 0.7, 'case': 'laplace', 'I': 0.00029094106830990164, 'lam_eq': 2.2418589987742727, 'Ec_far_axis': -0.36999999989773347, 'Ec_far_surface': -0.369999999959016}
+SC {'d': 8.0, 'tox': 2.0, 'V': 0.7, 'case': 'half_charge', 'I': 0.00014435533763233491, 'lam_eq': 2.9548371747346933, 'Ec_far_axis': -0.06987310629337966, 'Ec_far_surface': -0.2164808916167793}
+SC {'d': 8.0, 'tox': 2.0, 'V': 0.7, 'case': 'equilibrium_charge', 'I': 0.00014463388420585865, 'lam_eq': 2.9527932183373746, 'Ec_far_axis': -0.02888043019173092, 'Ec_far_surface': -0.18018812491663427}
+SC {'d': 8.0, 'tox': 2.0, 'V': 1.0, 'case': 'laplace', 'I': 0.0010172210572665706, 'lam_eq': 2.254399691730594, 'Ec_far_axis': -0.6699999998538947, 'Ec_far_surface': -0.6699999999414462}
+SC {'d': 8.0, 'tox': 2.0, 'V': 1.0, 'case': 'half_charge', 'I': 0.0018150504818708916, 'lam_eq': 1.621110797085121, 'Ec_far_axis': -0.10161201945057508, 'Ec_far_surface': -0.36673672819632147}
+SC {'d': 8.0, 'tox': 2.0, 'V': 1.0, 'case': 'equilibrium_charge', 'I': 0.002700046889279303, 'lam_eq': 1.2341642481617234, 'Ec_far_axis': -0.044920515976285394, 'Ec_far_surface': -0.30375546225834466}
+SC {'d': 5.0, 'tox': 1.0, 'V': 0.7, 'case': 'laplace', 'I': 0.0008363706235965469, 'lam_eq': 1.3073998981587185, 'Ec_far_axis': -0.3699999999993761, 'Ec_far_surface': -0.369999999999787}
+SC {'d': 5.0, 'tox': 1.0, 'V': 0.7, 'case': 'half_charge', 'I': 0.0005166592377973744, 'lam_eq': 1.7128914768168373, 'Ec_far_axis': -0.14945489782142019, 'Ec_far_surface': -0.27844964509673953}
+SC {'d': 5.0, 'tox': 1.0, 'V': 0.7, 'case': 'equilibrium_charge', 'I': 0.0004085474306177981, 'lam_eq': 1.9234131652862538, 'Ec_far_axis': -0.09161512769776613, 'Ec_far_surface': -0.24462000259429784}
+SC {'d': 5.0, 'tox': 1.0, 'V': 1.0, 'case': 'laplace', 'I': 0.0024850913881425637, 'lam_eq': 1.3129476176919619, 'Ec_far_axis': -0.6699999999990931, 'Ec_far_surface': -0.6699999999996891}
+SC {'d': 5.0, 'tox': 1.0, 'V': 1.0, 'case': 'half_charge', 'I': 0.0016251868147831399, 'lam_eq': 1.7365487603840053, 'Ec_far_axis': -0.22760798320378783, 'Ec_far_surface': -0.48010905282347816}
+SC {'d': 5.0, 'tox': 1.0, 'V': 1.0, 'case': 'equilibrium_charge', 'I': 0.0019973011544154027, 'lam_eq': 1.5253891326239506, 'Ec_far_axis': -0.13379721608480122, 'Ec_far_surface': -0.41797638689799316}
+Ge GAA d  6.0 tox 1: exact 1.59 AP 1.81 fit 1.56 eq0.7 1.44
+Ge GAA d  5.0 tox 1: exact 1.38 AP 1.55 fit 1.38 eq0.7 1.31
+Ge GAA d  5.0 tox 2: exact 1.77 AP 1.74 fit 1.83 eq0.7 1.77
+Ge GAA d  5.0 tox 3: exact 2.18 AP 1.88 fit 2.21 eq0.7 2.13
+Ge GAA d  6.0 tox 2: exact 1.96 AP 2.02 fit 2.03 eq0.7 1.93
+Ge GAA d  7.0 tox 1: exact 1.79 AP 2.07 fit 1.73 eq0.7 1.55
+Ge GAA d  6.0 tox 3: exact 2.36 AP 2.18 fit 2.43 eq0.7 2.33
+Ge GAA d  7.0 tox 2: exact 2.16 AP 2.30 fit 2.22 eq0.7 2.07
+Ge GAA d  8.0 tox 1: exact 2.00 AP 2.33 fit 1.89 eq0.7 1.70
+Ge GAA d  8.0 tox 2: exact 2.36 AP 2.57 fit 2.40 eq0.7 2.20
+Ge GAA d  7.0 tox 3: exact 2.55 AP 2.47 fit 2.65 eq0.7 2.48
+Ge GAA d  8.0 tox 3: exact 2.74 AP 2.75 fit 2.84 eq0.7 2.71
+Ge GAA d 10.0 tox 1: exact 2.41 AP 2.84 fit 2.23 eq0.7 1.87
+Ge GAA d 10.0 tox 2: exact 2.76 AP 3.10 fit 2.76 eq0.7 2.54
+Ge GAA d 10.0 tox 3: exact 3.14 AP 3.31 fit 3.23 eq0.7 3.03
+Si GAA d  2.0 tox 0: exact 0.55 AP 0.61 fit 0.56 eq0.7 0.54
+Si GAA d  2.0 tox 1: exact 0.74 AP 0.67 fit 0.76 eq0.7 0.73
+Si GAA d  3.0 tox 0: exact 0.75 AP 0.87 fit 0.73 eq0.7 0.66
+Si GAA d  3.0 tox 1: exact 0.91 AP 0.95 fit 0.95 eq0.7 0.90
+Si GAA d  4.0 tox 0: exact 0.95 AP 1.12 fit 0.89 eq0.7 0.79
+Si GAA d  2.0 tox 2: exact 1.16 AP 0.76 fit 1.08 eq0.7 1.06
+Si GAA d  4.0 tox 1: exact 1.10 AP 1.21 fit 1.13 eq0.7 1.04
+Si GAA d  3.0 tox 2: exact 1.31 AP 1.06 fit 1.31 eq0.7 1.26
+Si GAA d  5.0 tox 0: exact 1.16 AP 1.38 fit 1.06 eq0.7 0.86
+Si GAA d  5.0 tox 1: exact 1.30 AP 1.48 fit 1.30 eq0.7 1.14
+Si GAA d  4.0 tox 2: exact 1.47 AP 1.35 fit 1.52 eq0.7 1.45
+Si GAA d  5.0 tox 2: exact 1.64 AP 1.62 fit 1.71 eq0.7 1.61
+Wind2024     planar top gate, BOX 100 nm, coarse fit  26.73  eq(bias)  22.13  eq(1V)  22.98  I2D/Iexp 4.27  171s
+Wind2024     planar top gate, BOX 100 nm        fit  26.74  eq(bias)  21.88  eq(1V)  22.78  I2D/Iexp 4.63  498s
+Simon2020    tri-gate, w 16 nm, mesh/2          fit   6.72  eq(bias)   5.72  eq(1V)   5.92  I2D/Iexp 1.90  505s
+Behrle2025   gate to substrate (Omega)          fit  15.58  eq(bias)  13.02  eq(1V)  13.19  I2D/Iexp 1.45  402s
+Wind2024     planar top gate, BOX 145 nm        fit  27.27  eq(bias)  22.02  eq(1V)  22.97  I2D/Iexp 5.21  636s
+Ghosh2025    tri-gate, 25 x 20 nm, 6.5 nm       fit  12.66  eq(bias)   9.59  eq(1V)   9.13  I2D/Iexp 2.64  117s
+Ghosh2025    tri-gate, 20 x 25 nm, 7 nm         fit  12.61  eq(bias)   9.74  eq(1V)   9.40  I2D/Iexp 2.47  136s
+Ghosh2025    tri-gate, 25 x 20 nm, 6 nm         fit  12.30  eq(bias)   9.26  eq(1V)   8.73  I2D/Iexp 2.65  132s
+Boeckle2023  gate to substrate (Omega)          fit  26.57  eq(bias)  16.47  eq(1V)  18.14  I2D/Iexp 15.61  105s
+Boeckle2023  gate over 3/4 of shell             fit  29.46  eq(bias)  16.67  eq(1V)  18.66  I2D/Iexp 27.31  314s
+Simon2020    tri-gate, w 16 nm                  fit   6.71  eq(bias)   5.70  eq(1V)   5.89  I2D/Iexp 1.90  79s
+Boeckle2023  gate over top half                 fit  35.82  eq(bias)  17.76  eq(1V)  20.91  I2D/Iexp 99.44  389s
+Simon2020    tri-gate, w 12 nm                  fit   6.18  eq(bias)   5.41  eq(1V)   5.64  I2D/Iexp 1.65  68s
+Simon2020    gate all around, w 16 nm           fit   5.81  eq(bias)   5.18  eq(1V)   5.31  I2D/Iexp 1.51  22s
+Behrle2025   gate to substrate (Omega), coarse  fit  15.59  eq(bias)  13.91  eq(1V)  13.75  I2D/Iexp 1.26  58s
+Ghosh2025    tri-gate, 25 x 20 nm, 6.5 nm, coarse fit  12.63  eq(bias)   9.94  eq(1V)   9.23  I2D/Iexp 2.33  28s
+Boeckle2023  gate to substrate (Omega), coarse  fit  26.73  eq(bias)  17.54  eq(1V)  19.44  I2D/Iexp 9.88  23s
+Behrle2025   gate over 3/4 of shell             fit  17.06  eq(bias)  14.06  eq(1V)  14.26  I2D/Iexp 1.50  912s
+Behrle2025   gate over top half                 fit  20.74  eq(bias)  16.47  eq(1V)  16.14  I2D/Iexp 1.73  974s
+Behrle2025   d 53 nm, gate over 3/4 of shell    fit  22.01  eq(bias)  17.61  eq(1V)  16.54  I2D/Iexp 1.74  212s
+done 1856s

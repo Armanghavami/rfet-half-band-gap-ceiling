@@ -5,6 +5,7 @@ authors:
   - family-names: Ghavami
     given-names: Arman
 version: 1.1.0
+doi: "10.5281/zenodo.24976621"
 date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/Armanghavami/rfet-half-band-gap-ceiling"

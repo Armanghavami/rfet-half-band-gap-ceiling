@@ -1,6 +1,6 @@
 # Half a Band Gap: a drive ceiling for doping-free reconfigurable transistors
 
-Arman Ghavami, 2026 · Preprint · Follow-up to the [barrier audit](https://github.com/Armanghavami/schottky-barrier-audit)
+Arman Ghavami, 2026 · Preprint, doi: [10.5281/zenodo.24976621](https://doi.org/10.5281/zenodo.24976621) · Follow-up to the [barrier audit](https://github.com/Armanghavami/schottky-barrier-audit)
 
 At one metal contact the electron and hole barriers add up to the band gap. In a doping-free reconfigurable FET (RFET), where the same contact must inject electrons in one mode and holes in the other, the slower carrier therefore always faces at least half the gap, behind a wall as thick as the screening length λ.
 Ballistic two-band transport through that wall gives a drive ceiling whose exponent grows linearly in λ.

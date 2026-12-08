@@ -1,0 +1,40 @@
+{
+ "doc": "Paper 2: why does the Wind 2024 Al/Si sheet exceed its ceiling? Two candidate causes, at the device's own bias\n(V_G = 4 V, V_D = 2 V; 17 nm Si, 10.5 nm SiO2 top gate, 100 nm BOX on a grounded substrate).\n 1. Mobile charge: self-consistent 2D (y, z) Poisson with Fermi-Dirac electrons in equilibrium with the source\n    (the most charge possible), against Laplace in the same geometry. Same two-band WKB current per Si row.\n 2. Barrier lowering (image force or a gate-dependent barrier): current ratio for phi = Eg/2 - delta.\nOutput: results/wind_check.json",
+ "note": "electron current only (E > phi - Eg at the contact)",
+ "bias": {
+  "VG": 4.0,
+  "VD": 2.0
+ },
+ "mobile_charge": {
+  "0.15": {
+   "I_laplace_A_per_um": 2.5974281965266666e-06,
+   "I_selfconsistent_A_per_um": 6.851508007351073e-09,
+   "ratio": 0.0026378045855177243
+  },
+  "0.2": {
+   "I_laplace_A_per_um": 1.2728429332789323e-06,
+   "I_selfconsistent_A_per_um": 3.00176112005179e-09,
+   "ratio": 0.0023583122799912507
+  },
+  "Ec_far_surface_SC": -0.04859610452228259,
+  "Ec_far_bottom_SC": 0.1321323527696548
+ },
+ "barrier_lowering": {
+  "lam21.9_m0.15_d0.02": 1.3052934234192601,
+  "lam21.9_m0.15_d0.03": 1.4904303764389484,
+  "lam21.9_m0.15_d0.05": 1.9423017327780996,
+  "lam21.9_m0.15_d0.08": 2.8830946808312965,
+  "lam21.9_m0.2_d0.02": 1.3579909677456121,
+  "lam21.9_m0.2_d0.03": 1.5812148456882105,
+  "lam21.9_m0.2_d0.05": 2.1424157901519507,
+  "lam21.9_m0.2_d0.08": 3.3688770915982857,
+  "lam22.1_m0.15_d0.02": 1.3083803510275236,
+  "lam22.1_m0.15_d0.03": 1.4958168627495942,
+  "lam22.1_m0.15_d0.05": 1.9538368423572645,
+  "lam22.1_m0.15_d0.08": 2.9098177690021734,
+  "lam22.1_m0.2_d0.02": 1.361640327218304,
+  "lam22.1_m0.2_d0.03": 1.5877496362451808,
+  "lam22.1_m0.2_d0.05": 2.1569374819430074,
+  "lam22.1_m0.2_d0.08": 3.4045235391699142
+ }
+}

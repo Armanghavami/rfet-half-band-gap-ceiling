@@ -2,7 +2,7 @@
 
 The code in this repository (all `.py` files in `scripts/`) is under the MIT licence in `LICENSE`.
 
-Everything else, namely the paper and its LaTeX source (`source/`, the PDF), the figures, the result files
+Everything else, namely the papers (`paper/`) and their LaTeX source (`source/`), the figures, the result files
 (`results/`) and the data copy (`data/`), is licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/

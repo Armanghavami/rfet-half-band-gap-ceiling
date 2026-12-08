@@ -4,7 +4,7 @@ title: "Half a Band Gap: A First-Principles Drive Ceiling for Doping-Free Reconf
 authors:
   - family-names: Ghavami
     given-names: Arman
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/Armanghavami/rfet-half-band-gap-ceiling"

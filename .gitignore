@@ -1,0 +1,6 @@
+__pycache__/
+*.aux
+*.log
+!results/*.log
+*.out
+*.toc

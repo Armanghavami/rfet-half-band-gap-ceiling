@@ -1,6 +1,8 @@
-# Half a Band Gap: a drive ceiling for doping-free reconfigurable transistors
+# Half a Band Gap: A First-Principles Drive Ceiling for Doping-Free Reconfigurable Transistors
 
 Arman Ghavami, 2026 · Preprint, doi: [10.5281/zenodo.24976621](https://doi.org/10.5281/zenodo.24976621) · Follow-up to the [barrier audit](https://github.com/Armanghavami/schottky-barrier-audit)
+
+*Keywords: reconfigurable field-effect transistor (RFET), Schottky barrier, band gap, screening length, drive current ceiling, doping-free, germanium nanowire, gate-all-around, WSe2, energy–delay, tunnelling*
 
 At one metal contact the electron and hole barriers add up to the band gap. In a doping-free reconfigurable FET (RFET), where the same contact must inject electrons in one mode and holes in the other, the slower carrier therefore always faces at least half the gap, behind a wall as thick as the screening length λ.
 Ballistic two-band transport through that wall gives a drive ceiling whose exponent grows linearly in λ.
@@ -64,8 +66,8 @@ Device geometries and currents are taken from the cited papers only; each is lis
 ## Cite
 
 ```
-A. Ghavami, "Half a band gap: A first-principles drive ceiling for doping-free reconfigurable transistors," preprint, 2026.
+A. Ghavami, "Half a band gap: A first-principles drive ceiling for doping-free reconfigurable transistors," preprint, 2026, doi: 10.5281/zenodo.24976621.
 Available: https://github.com/Armanghavami/rfet-half-band-gap-ceiling
 ```
 
-Companion paper: A. Ghavami, "When is an activation energy a Schottky barrier? A band-gap test for published barrier pairs," 2026, https://github.com/Armanghavami/schottky-barrier-audit
+Companion paper: A. Ghavami, "When is an activation energy a Schottky barrier? A band-gap test for published barrier pairs," 2026, doi: 10.5281/zenodo.24976619, https://github.com/Armanghavami/schottky-barrier-audit
